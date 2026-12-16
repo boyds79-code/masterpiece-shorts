@@ -492,7 +492,15 @@ export async function buildAndUploadHiddenMeaningVideo({ painting, script, image
     if (succeeded || !keepOnFailure) {
       fs.rmSync(workDir, { recursive: true, force: true });
     } else {
-      console.log(`[generate-video] 실패했지만 만들어둔 영상/자막/썸네일은 남겨뒀습니다: ${workDir} — 같은 명령으로 다시 실행하면 나레이션/영상조립을 건너뛰고 업로드부터 재시도합니다.`);
+      // 최종 영상까지 만들어졌을 때만 다음 실행이 업로드부터 재시도합니다(build-from-review.mjs의
+      // resumeFrom 조건). 조립 도중 실패했다면 다음 실행은 처음부터 다시 만듭니다.
+      const hasFinal = fs.existsSync(path.join(workDir, 'assembly', 'final.mp4'));
+      console.log(
+        `[generate-video] 실패했지만 작업 폴더는 남겨뒀습니다: ${workDir} — ` +
+          (hasFinal
+            ? '최종 영상이 이미 있어서, 같은 명령으로 다시 실행하면 나레이션/영상조립을 건너뛰고 업로드부터 재시도합니다.'
+            : '영상 조립이 끝나지 않아서, 같은 명령으로 다시 실행하면 나레이션/영상조립부터 다시 진행합니다.')
+      );
     }
   }
 

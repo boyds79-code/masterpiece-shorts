@@ -6,8 +6,15 @@ import { isNearFullImageBbox } from './anthropic.mjs';
 
 const execFileAsync = promisify(execFile);
 
-const WIDTH = 1080;
-const HEIGHT = 1920;
+// WIDTH/HEIGHT는 보통 세로(9:16) 쇼츠 기준 1080x1920입니다. assembleRegularVideo()가
+// "두 편으로 나누기"의 가로(16:9) 일반 동영상을 만들 때만 이 값을 LANDSCAPE_WIDTH/
+// LANDSCAPE_HEIGHT로 잠깐 바꿔두고 쓰므로(해당 함수 참고), const가 아니라 let입니다.
+// 이 모듈은 한 번에 영상 하나만 조립하므로(동시에 여러 영상을 병렬로 조립하지 않음)
+// 이렇게 잠깐 바꿔두는 방식이 안전합니다.
+let WIDTH = 1080;
+let HEIGHT = 1920;
+const LANDSCAPE_WIDTH = 1920;
+const LANDSCAPE_HEIGHT = 1080;
 const FPS = 30;
 
 // Ubuntu(GitHub Actions 포함)에는 fonts-dejavu-core 패키지로 이 경로가 설치됩니다.
@@ -24,7 +31,12 @@ const FFMPEG_TIMEOUT_MS = 5 * 60 * 1000;
 
 async function run(cmd, args) {
   try {
-    return await execFileAsync(cmd, args, { maxBuffer: 1024 * 1024 * 64, timeout: FFMPEG_TIMEOUT_MS });
+    // killSignal 기본값(SIGTERM)은 프로세스가 "정상적으로 종료해달라"는 요청일 뿐이라
+    // ffmpeg가 어떤 이유로든(시스템 부하, 알 수 없는 내부 상태 등) 이를 못 받거나
+    // 무시하면 타임아웃이 지나도 죽지 않고 계속 돌 수 있습니다 — 실제로 5분 타임아웃을
+    // 넘겨 15분 넘게 조용히 계속된 사례가 있었습니다. SIGKILL은 무시될 수 없으므로
+    // 타임아웃 시간 안에 반드시 종료되는 걸 보장합니다.
+    return await execFileAsync(cmd, args, { maxBuffer: 1024 * 1024 * 64, timeout: FFMPEG_TIMEOUT_MS, killSignal: 'SIGKILL' });
   } catch (err) {
     if (err.killed && err.signal) {
       throw new Error(
@@ -63,6 +75,31 @@ export async function cropStill({ imagePath, bbox, imgWidth, imgHeight, outPath 
     '-y',
     '-i', imagePath,
     '-vf', `crop=${cw}:${ch}:${cx}:${cy}`,
+    '-q:v', '3',
+    outPath,
+  ]);
+
+  return outPath;
+}
+
+/**
+ * cropStill()과 비슷하게 bbox 영역을 정지 이미지로 잘라내지만, 그 다음 실제 영상
+ * 렌더링(buildSegmentClip)과 똑같이 outputWidth:outputHeight를 꽉 채우도록 확대 후
+ * 가운데를 추가로 자르는 단계까지 거칩니다. "두 편으로 나누기"의 가로(16:9) 일반
+ * 동영상을 만들 때, 세로(9:16)용으로 고른 bbox가 가로로 강제 크롭되면 실제로 어떻게
+ * 보이는지 미리보기로 확인해서 bbox를 다시 검증/보정하는 데 씁니다
+ * (anthropic.mjs의 verifyAndFixBboxesForAspect() 참고).
+ */
+export async function cropStillCover({ imagePath, bbox, imgWidth, imgHeight, outputWidth, outputHeight, outPath }) {
+  const cw = Math.max(2, Math.round(bbox.w * imgWidth));
+  const ch = Math.max(2, Math.round(bbox.h * imgHeight));
+  const cx = Math.min(imgWidth - cw, Math.max(0, Math.round(bbox.x * imgWidth)));
+  const cy = Math.min(imgHeight - ch, Math.max(0, Math.round(bbox.y * imgHeight)));
+
+  await run('ffmpeg', [
+    '-y',
+    '-i', imagePath,
+    '-vf', `crop=${cw}:${ch}:${cx}:${cy},scale=${outputWidth}:${outputHeight}:force_original_aspect_ratio=increase,crop=${outputWidth}:${outputHeight}`,
     '-q:v', '3',
     outPath,
   ]);
@@ -147,12 +184,48 @@ function buildTitleOverlayStage({ lines, badgeText, displaySec, outPath }) {
  * 전체 그림이 아닌 경우)는 이미 특정 영역을 꽉 채워 보여주는 게 목적이므로 이 특별
  * 취급 대상이 아니고, 기존 cover 크롭 방식을 그대로 씁니다.
  */
-export async function buildSegmentClip({ imagePath, imgWidth, imgHeight, bbox, bboxTo, durationSec, outPath, titleOverlay }) {
+
+// bbox -> bboxTo로 이동하는 거리가 가로/세로 둘 다 일정 비율 이상 섞여서 움직이는지
+// (대각선인지) 판정합니다. 두 지점(각각 bbox/bboxTo의 중심점)의 가로 이동량과 세로
+// 이동량이 각각 이 문턱값을 넘으면 대각선으로 봅니다.
+//
+// 대각선 패닝이 왜 부자연스러운가: buildPannedSegmentClip()은 crop 필터의 x/y/w/h를
+// 매 프레임 선형 보간하는데, crop은 결국 정수 픽셀 좌표로 반올림됩니다. 가로/세로 이동
+// 속도가 서로 다르면(대부분 그렇습니다) 한 축은 거의 매 프레임 1픽셀씩 바뀌고 다른 축은
+// 몇 프레임에 한 번씩만 1픽셀 바뀌는 식으로 반올림되어, 매끈한 대각선이 아니라 "옆으로
+// 한 칸, 위로 한 칸"처럼 번갈아 튀는 계단식 움직임으로 보입니다. 이동이 문턱값보다
+// 작으면(가로 또는 세로 위주의 거의 직선 패닝) 반올림 오차가 눈에 덜 띄어서 그냥 기존
+// 패닝을 씁니다.
+const DIAGONAL_PAN_MIN_SHIFT = 0.06;
+// 세그먼트가 너무 짧으면(예: 2초 미만) 장면을 둘로 쪼개 보여주는 방식이 오히려 너무
+// 빨리 끊기는 느낌을 줄 수 있어, 이 길이보다 짧으면 대각선이어도 그냥 기존 패닝을 씁니다.
+const DIAGONAL_PAN_MIN_DURATION_SEC = 2.4;
+
+function isDiagonalPan(bbox, bboxTo, durationSec) {
+  if (durationSec < DIAGONAL_PAN_MIN_DURATION_SEC) return false;
+  const cx0 = bbox.x + bbox.w / 2;
+  const cy0 = bbox.y + bbox.h / 2;
+  const cx1 = bboxTo.x + bboxTo.w / 2;
+  const cy1 = bboxTo.y + bboxTo.h / 2;
+  const dx = Math.abs(cx1 - cx0);
+  const dy = Math.abs(cy1 - cy0);
+  return dx >= DIAGONAL_PAN_MIN_SHIFT && dy >= DIAGONAL_PAN_MIN_SHIFT;
+}
+
+export async function buildSegmentClip({ imagePath, imgWidth, imgHeight, bbox, bboxTo, cuts, narration, durationSec, outPath, titleOverlay }) {
+  // cuts가 주어지면(review-editor.mjs에서 "패닝 대신 컷으로 바꾸기"를 켠 경우) 사람이
+  // 직접 고른 전환 지점/장면들로 나눕니다 — isDiagonalPan()의 자동 판정보다 우선합니다.
+  if (Array.isArray(cuts) && cuts.length > 0) {
+    return buildCutSegmentClip({ imagePath, imgWidth, imgHeight, bbox, cuts, narration, durationSec, outPath, titleOverlay });
+  }
   // bboxTo가 주어지면(브라우저 검토 화면에서 사람이 "패닝/틸트"를 켠 경우) 정적인 줌 대신
   // bbox -> bboxTo로 화면이 실제로 이동하는 별도 경로를 씁니다. 가로로 넓은 그림처럼 한
   // 지점 확대만으로는 부족한 구도에 쓰라고 만든 기능이라, 기존 줌 전용 경로(이 함수의
   // 나머지 부분)는 건드리지 않고 완전히 분리했습니다.
   if (bboxTo) {
+    if (isDiagonalPan(bbox, bboxTo, durationSec)) {
+      return buildSceneCutSegmentClip({ imagePath, imgWidth, imgHeight, bbox, bboxTo, durationSec, outPath, titleOverlay });
+    }
     return buildPannedSegmentClip({ imagePath, imgWidth, imgHeight, bbox, bboxTo, durationSec, outPath, titleOverlay });
   }
 
@@ -224,6 +297,24 @@ export async function buildSegmentClip({ imagePath, imgWidth, imgHeight, bbox, b
  * 수평/수직 이동(가로/세로 크기는 그대로 둔 채 위치만 바뀌는 패닝/틸트)을 표현하려면
  * 계산이 오히려 더 꼬이기 때문입니다.
  *
+ * 다만 crop 필터는 x/y/w/h를 매 프레임 정수 픽셀로 반올림합니다. 이동 거리가 짧거나
+ * 재생 시간이 길면 프레임당 이동량이 1픽셀도 안 되는 경우가 생기고, 그러면 같은
+ * 정수로 반올림되는 구간이 몇 프레임씩 이어지다가 갑자기 1픽셀 튀는 식으로 "가다
+ * 멈췄다 가다 멈췄다"처럼 보입니다(대각선 패닝의 계단식 현상과 원인이 같고, 축이
+ * 하나뿐이거나 확대 비율만 바뀔 때도 똑같이 생깁니다). zoompan의 확대(z)가 매끈한 건
+ * 확대는 전체 이미지를 다시 리샘플링하는 연속적인 배율 연산이라 소수점 배율도 그대로
+ * 화면에 반영되기 때문이고, crop으로 하는 위치 이동은 "정수 픽셀 창을 고른다"는 연산
+ * 자체가 소수점 위치를 표현할 수 없어서 생기는 한계입니다.
+ *
+ * 그래서 실제로 이동이 일어나는 범위(bbox와 bboxTo의 합집합)만 먼저 잘라내 필요한
+ * 만큼 확대해두고("슈퍼샘플링") 그 확대된 좌표 기준으로 패닝 크롭을 한 뒤, 마지막에
+ * 다시 원래 출력 크기로 줄입니다. 이렇게 하면 crop이 반올림할 수 있는 "눈금"이
+ * 촘촘해져서 거의 매 프레임 실제로 다른 위치가 선택되고, 마지막 축소 단계에서
+ * 자연스럽게 보간되어 매끈하게 보입니다. 이동이 이미 충분히 빠르면(프레임당 4픽셀
+ * 이상) 슈퍼샘플링 배율은 1이 되어 기존과 동일하게 동작합니다. 원본 전체가 아니라
+ * 합집합 영역만 확대하므로 느려지는 건 최소화됩니다(그래도 과도하게 커지는 걸
+ * 막기 위해 최종 확대 크기와 배율 모두 상한을 둡니다).
+ *
  * bbox/bboxTo는 둘 다 clampBbox()를 거친 값이라고 가정합니다 — 그래야 두 값을 선형
  * 보간한 중간 값들도 항상 이미지 범위 안에 들어온다는 게 수학적으로 보장됩니다(각
  * 좌표가 두 유효한 값의 가중평균이므로).
@@ -238,24 +329,66 @@ async function buildPannedSegmentClip({ imagePath, imgWidth, imgHeight, bbox, bb
   const w1 = bboxTo.w * imgWidth;
   const h1 = bboxTo.h * imgHeight;
 
+  const frames = Math.max(1, Math.round(durationSec * FPS));
+
+  // 프레임당 이동량(가로/세로 위치, 가로/세로 크기 중 가장 큰 값)이 작을수록 반올림
+  // 계단 현상이 심해지므로, 그 역수에 비례해 슈퍼샘플링 배율을 정합니다. 목표는
+  // 프레임당 4 "눈금" 이상 움직이게 하는 것이고, 이미 충분히 크면(>=4픽셀/프레임)
+  // 배율은 1(끔)입니다.
+  // 가로/세로 이동량이 다를 수 있으므로 축별로 따로 슈퍼샘플링 배율을 정합니다.
+  // 예전에는 두 축을 하나의 SS로 묶어서, 둘 중 더 넓은 합집합 변 쪽 상한에 반대쪽
+  // 축까지 발목 잡혔습니다 — 예를 들어 가로로 넓은 합집합 영역 안에서 세로로만
+  // 느리게 움직이는 패닝도, 가로가 넓다는 이유만으로 슈퍼샘플링이 사실상 꺼진 채
+  // (SS=1) 렌더링되어 세로 이동이 정수 픽셀 단위로 "덜덜" 끊겨 보였습니다. 축을
+  // 분리하면 실제로 정밀도가 필요한 축에만 예산을 몰아줄 수 있습니다.
+  const perFrameDeltaX = Math.max(Math.abs(x1 - x0), Math.abs(w1 - w0)) / frames;
+  const perFrameDeltaY = Math.max(Math.abs(y1 - y0), Math.abs(h1 - h0)) / frames;
+  const rawSSx = perFrameDeltaX > 0 ? Math.ceil(4 / perFrameDeltaX) : 1;
+  const rawSSy = perFrameDeltaY > 0 ? Math.ceil(4 / perFrameDeltaY) : 1;
+
+  // 실제로 이동이 일어나는 범위(두 bbox의 합집합)만 잘라서 확대합니다 — 원본 전체를
+  // 확대하면 느리고 메모리도 많이 씁니다.
+  const unionX = Math.max(0, Math.floor(Math.min(x0, x1)));
+  const unionY = Math.max(0, Math.floor(Math.min(y0, y1)));
+  const unionRight = Math.min(imgWidth, Math.ceil(Math.max(x0 + w0, x1 + w1)));
+  const unionBottom = Math.min(imgHeight, Math.ceil(Math.max(y0 + h0, y1 + h1)));
+  const unionW = Math.max(2, unionRight - unionX);
+  const unionH = Math.max(2, unionBottom - unionY);
+
+  // 슈퍼샘플링 후 각 변이 지나치게 커지지 않도록 축별로 상한을 둡니다(성능/메모리 보호).
+  const MAX_SUPERSAMPLED_DIM = 4000;
+  const ssCapX = Math.max(1, Math.floor(MAX_SUPERSAMPLED_DIM / unionW));
+  const ssCapY = Math.max(1, Math.floor(MAX_SUPERSAMPLED_DIM / unionH));
+  const SSx = Math.max(1, Math.min(rawSSx, 12, ssCapX));
+  const SSy = Math.max(1, Math.min(rawSSy, 12, ssCapY));
+
+  // 패닝 크롭에 쓸 좌표를 합집합 영역 기준 상대 좌표로 바꾸고, 축별 슈퍼샘플링
+  // 배율을 곱합니다(w는 가로 폭이라 SSx, h는 세로 높이라 SSy를 씁니다).
+  const toRelX = (v, origin) => (v - origin) * SSx;
+  const toRelY = (v, origin) => (v - origin) * SSy;
+  const rx0 = toRelX(x0, unionX), ry0 = toRelY(y0, unionY), rw0 = w0 * SSx, rh0 = h0 * SSy;
+  const rx1 = toRelX(x1, unionX), ry1 = toRelY(y1, unionY), rw1 = w1 * SSx, rh1 = h1 * SSy;
+
   // t는 crop 필터가 프레임마다 자동으로 제공하는, 입력 스트림 기준 초 단위 타임스탬프입니다
   // (w/h/x/y 옵션 자체가 타임라인 지원 옵션이라 별도 eval 설정 없이도 매 프레임 갱신됩니다).
   // 클립 길이를 넘어서는 값이 들어오는 걸 막기 위해 0~1로 clip한 진행률(progress)을 만들어 씁니다.
   const progress = `min(max(t/${durationSec.toFixed(3)}\,0)\,1)`;
   const lerp = (a, b) => (Math.abs(b - a) < 0.01 ? a.toFixed(2) : `(${a.toFixed(2)}+(${(b - a).toFixed(2)})*${progress})`);
 
-  const xExpr = lerp(x0, x1);
-  const yExpr = lerp(y0, y1);
-  const wExpr = lerp(w0, w1);
-  const hExpr = lerp(h0, h1);
+  const xExpr = lerp(rx0, rx1);
+  const yExpr = lerp(ry0, ry1);
+  const wExpr = lerp(rw0, rw1);
+  const hExpr = lerp(rh0, rh1);
 
   // titleOverlay가 주어지면(segment[0]가 패닝/틸트로 설정된 드문 경우) 여기서도 동일하게
   // 제목/배지 텍스트를 짧게 겹쳐 보여줍니다.
   const overlay = titleOverlay ? buildTitleOverlayStage({ ...titleOverlay, outPath }) : null;
 
   const filterComplex = [
-    `[0:v]crop=w='${wExpr}':h='${hExpr}':x='${xExpr}':y='${yExpr}'`,
-    `scale=${WIDTH}:${HEIGHT}`,
+    `[0:v]crop=${unionW}:${unionH}:${unionX}:${unionY}`,
+    `scale=${Math.round(unionW * SSx)}:${Math.round(unionH * SSy)}:flags=lanczos`,
+    `crop=w='${wExpr}':h='${hExpr}':x='${xExpr}':y='${yExpr}'`,
+    `scale=${WIDTH}:${HEIGHT}:flags=lanczos`,
     ...(overlay ? overlay.filters : []),
     `format=yuv420p[out]`,
   ].join(',');
@@ -275,6 +408,132 @@ async function buildPannedSegmentClip({ imagePath, imgWidth, imgHeight, bbox, bb
   if (overlay) fs.rmSync(overlay.captionFile, { force: true });
 
   return outPath;
+}
+
+/**
+ * 대각선으로 멀리 이동해야 하는 패닝은 (위 buildPannedSegmentClip 설명대로) 계단식으로
+ * 어색하게 보일 수 있습니다. 이 함수는 그 대신 bbox와 bboxTo 두 지점을 각각 정지 화면
+ * (은은한 Ken Burns 줌 포함)으로 절반씩 보여주고, 중간에 즉시 컷으로 전환합니다 —
+ * 하나의 나레이션 설명 안에 "장면 1 -> 컷 -> 장면 2"가 들어가는 구조입니다. 나레이션
+ * 오디오는 세그먼트 단위로 별도로 합쳐지므로 이 컷과 무관하게 끊김 없이 이어집니다.
+ *
+ * isDiagonalPan()이 true를 반환할 때만 buildSegmentClip()이 이 함수를 부릅니다.
+ */
+// 장면 여러 개를 "장면당 정지 화면(은은한 Ken Burns 줌 포함) -> 하드 컷"으로 이어붙이는
+// 가장 일반적인 형태입니다. 기존 buildSceneCutSegmentClip()(자동 대각선 패닝 대체, 항상
+// 2장면 50/50)과 새 buildCutSegmentClip()(사람이 수동으로 지정한, 2개 이상일 수 있는 컷)
+// 둘 다 이 함수를 씁니다 — shots 배열의 길이(장면 수)와 각 장면의 길이(durationSec)만
+// 다릅니다.
+async function buildMultiShotSegmentClip({ imagePath, imgWidth, imgHeight, shots, outPath, titleOverlay }) {
+  const n = shots.length;
+
+  const inputArgs = [];
+  for (const shot of shots) {
+    inputArgs.push('-loop', '1', '-t', shot.durationSec.toFixed(3), '-i', imagePath);
+  }
+
+  const overlay = titleOverlay ? buildTitleOverlayStage({ ...titleOverlay, outPath }) : null;
+
+  const filterParts = [];
+  const sceneLabels = [];
+  for (let i = 0; i < n; i++) {
+    const b = shots[i].bbox;
+    const frames = Math.max(1, Math.round(shots[i].durationSec * FPS));
+    const zoomIncrease = 0.1;
+    const zoomStep = zoomIncrease / frames;
+    const zoomExpr = `min(zoom+${zoomStep.toFixed(6)},${(1 + zoomIncrease).toFixed(3)})`;
+    const cw = Math.max(2, Math.round(b.w * imgWidth));
+    const ch = Math.max(2, Math.round(b.h * imgHeight));
+    const cx = Math.min(imgWidth - cw, Math.max(0, Math.round(b.x * imgWidth)));
+    const cy = Math.min(imgHeight - ch, Math.max(0, Math.round(b.y * imgHeight)));
+
+    const stageFilters = [
+      `[${i}:v]crop=${cw}:${ch}:${cx}:${cy}`,
+      `scale=${WIDTH}:${HEIGHT}:force_original_aspect_ratio=increase`,
+      `crop=${WIDTH}:${HEIGHT}`,
+      `zoompan=z='${zoomExpr}':d=${frames}:s=${WIDTH}x${HEIGHT}:fps=${FPS}`,
+      // zoompan은 "입력 프레임 1장당" d장을 만듭니다. -loop 1 -t 로 넣은 입력은 초당 25장이라
+      // 이걸 자르지 않으면 장면 하나가 의도한 길이의 약 25배(예: 10초 -> 4분+)로 불어나서
+      // ffmpeg가 5분 타임아웃에 걸립니다. 첫 입력 프레임에서 나온 d장(= frames)만 남깁니다.
+      // (buildSegmentClip은 출력 쪽 -t 로 길이를 잘라서 이 문제가 없었습니다.)
+      `trim=end_frame=${frames}`,
+      'setpts=PTS-STARTPTS',
+    ];
+    if (i === 0 && overlay) stageFilters.push(...overlay.filters);
+    stageFilters.push(`format=yuv420p,setsar=1[scene${i}]`);
+    filterParts.push(stageFilters.join(','));
+    sceneLabels.push(`[scene${i}]`);
+  }
+
+  filterParts.push(`${sceneLabels.join('')}concat=n=${n}:v=1:a=0[out]`);
+
+  await run('ffmpeg', [
+    '-y',
+    ...inputArgs,
+    '-filter_complex', filterParts.join(';'),
+    '-map', '[out]',
+    '-an',
+    '-r', String(FPS),
+    outPath,
+  ]);
+
+  if (overlay) fs.rmSync(overlay.captionFile, { force: true });
+
+  return outPath;
+}
+
+// 대각선 패닝을 자동으로 대체하는 기존 동작: bbox -> bboxTo 두 장면을 정확히 절반씩
+// 보여줍니다. isDiagonalPan()이 true일 때만 buildSegmentClip()이 이 함수를 부릅니다.
+// (사람이 "컷" 체크박스로 직접 지정한 경우는 buildCutSegmentClip()이 대신 나레이션
+// 단어 위치 비율로 각 장면 길이를 정합니다 — 아래 참고.)
+async function buildSceneCutSegmentClip({ imagePath, imgWidth, imgHeight, bbox, bboxTo, durationSec, outPath, titleOverlay }) {
+  const halfDuration = durationSec / 2;
+  return buildMultiShotSegmentClip({
+    imagePath,
+    imgWidth,
+    imgHeight,
+    shots: [
+      { bbox, durationSec: halfDuration },
+      { bbox: bboxTo, durationSec: halfDuration },
+    ],
+    outPath,
+    titleOverlay,
+  });
+}
+
+// 나레이션 텍스트를 공백 기준으로 단어 목록으로 쪼갭니다. 실제 TTS 단어별 타임스탬프가
+// 없으므로, 각 컷이 몇 번째 단어에서 전환되는지(atWordIndex)를 전체 단어 수에 대한
+// 비율로 바꿔서 장면 길이를 근사합니다 — 정확하지는 않지만, 편집기에서 사람이 고른
+// "이 단어쯤에서 전환" 의도를 (단어별 오디오 타임스탬프 없이도) 합리적으로 반영합니다.
+function splitNarrationWords(narration) {
+  return String(narration || '').trim().split(/\s+/).filter(Boolean);
+}
+
+// review-editor.mjs에서 "패닝 대신 컷으로 바꾸기"를 켜고 사람이 직접 지정한, 2개 이상일
+// 수 있는 컷 목록(seg.cuts)으로 장면을 나눕니다. isDiagonalPan()의 자동 판정과 무관하게
+// 항상 이 경로를 씁니다 — 사람이 명시적으로 고른 결과이기 때문입니다.
+async function buildCutSegmentClip({ imagePath, imgWidth, imgHeight, bbox, cuts, narration, durationSec, outPath, titleOverlay }) {
+  const words = splitNarrationWords(narration);
+  const totalWords = Math.max(1, words.length);
+  // boundaries: [0, 컷1 단어 인덱스, 컷2 단어 인덱스, ..., totalWords] — 인접한 두 값
+  // 사이가 각 장면이 나레이션에서 차지하는 "단어 구간"입니다. atWordIndex는 1~totalWords
+  // 범위로 clamp합니다(0으로 들어오면 첫 장면 길이가 0이 되어버리는 것을 방지).
+  const boundaries = [0, ...cuts.map((c) => Math.min(totalWords, Math.max(1, c.atWordIndex))), totalWords];
+  const bboxes = [bbox, ...cuts.map((c) => c.bbox)];
+
+  const shots = bboxes.map((b, i) => {
+    const startFrac = boundaries[i] / totalWords;
+    const endFrac = boundaries[i + 1] / totalWords;
+    // 두 컷의 단어 인덱스가 같거나 거의 같으면 길이가 0에 가까워질 수 있으므로 최소
+    // 길이를 둡니다 — 아래에서 합이 durationSec이 되도록 다시 비례 조정합니다.
+    return { bbox: b, durationSec: Math.max(0.15, (endFrac - startFrac) * durationSec) };
+  });
+
+  const sum = shots.reduce((s, x) => s + x.durationSec, 0);
+  const scale = durationSec / sum;
+  for (const s of shots) s.durationSec *= scale;
+
+  return buildMultiShotSegmentClip({ imagePath, imgWidth, imgHeight, shots, outPath, titleOverlay });
 }
 
 // 여러 장의 이미지(예: 스케치/밑칠/마무리 진행 컷 3장)를 이어붙여서 타임랩스처럼 보이게
@@ -744,7 +1003,7 @@ async function buildDrumHit({ outPath }) {
  *   비어있으면(이론상 최소 2개가 보장되지만 방어적으로) null을 반환해 호출자가 훅 없이
  *   기존 방식대로 진행하게 합니다.
  */
-async function buildHookMontageClip({ imagePath, imgWidth, imgHeight, revealSegments, hookAudioPath, hookDurationSec, workDir }) {
+async function buildHookMontageClip({ imagePath, imgWidth, imgHeight, revealSegments, hookAudioPath, hookDurationSec, hookText, workDir }) {
   const n = revealSegments.length;
   if (n === 0) return null;
 
@@ -772,6 +1031,27 @@ async function buildHookMontageClip({ imagePath, imgWidth, imgHeight, revealSegm
   for (const p of sliceClipPaths) fs.rmSync(p, { force: true });
   console.log('[video-builder]   훅 장면 이어붙이기 완료');
 
+  // "첫 1초 규칙" — 훅 몽타주에만 자막을 태웁니다. 본문 세그먼트는 그대로 CC 자막
+  // 트랙(buildSrt())만 쓰고 영상에는 굽지 않습니다(buildSegmentClip() 위 주석 참고).
+  // 여기서는 훅 나레이션 전체를 몽타주 길이 내내 떠 있는 자막으로 태웁니다 —
+  // buildTitleOverlayStage()와 동일한 textfile= 패턴(콜론/따옴표/줄바꿈 이스케이프를
+  // 피하려고 파일로 씁니다)을 재사용하되, enable 구간 없이 몽타주 전체에 계속 보이게 둡니다.
+  if (hookText && hookText.trim()) {
+    const hookCaptionFile = `${montageVideoPath}.hook-caption.txt`;
+    fs.writeFileSync(hookCaptionFile, wrapText(hookText.trim(), TITLE_CARD_MAX_CHARS_PER_LINE));
+    const hookCaptionedPath = path.join(workDir, 'hook-video-captioned.mp4');
+    await run('ffmpeg', [
+      '-y',
+      '-i', montageVideoPath,
+      '-vf', `drawtext=fontfile=${escapeDrawtextPath(FONT_BOLD)}:textfile=${escapeDrawtextPath(hookCaptionFile)}:fontsize=52:fontcolor=white:line_spacing=12:x=(w-text_w)/2:y=h-text_h-140:box=1:boxcolor=black@0.45:boxborderw=28`,
+      hookCaptionedPath,
+    ]);
+    fs.rmSync(hookCaptionFile, { force: true });
+    fs.rmSync(montageVideoPath, { force: true });
+    fs.renameSync(hookCaptionedPath, montageVideoPath);
+    console.log('[video-builder]   훅 자막 번인 완료');
+  }
+
   const drumHitPath = path.join(workDir, 'hook-drum.wav');
   await buildDrumHit({ outPath: drumHitPath });
   console.log('[video-builder]   드럼 효과음 합성 완료');
@@ -791,7 +1071,13 @@ async function buildHookMontageClip({ imagePath, imgWidth, imgHeight, revealSegm
   const mixInputs = '[0:a]' + Array.from({ length: n }, (_, i) => `[drum${i}]`).join('');
   const audioFilterComplex = [
     ...delayFilters,
-    `${mixInputs}amix=inputs=${n + 1}:duration=longest:dropout_transition=0[mixed]`,
+    // amix를 기본값(normalize=1)으로 두면 입력 개수(나레이션 1개 + 드럼 n개)만큼 전체
+    // 볼륨을 자동으로 나눠버려서, 본문 세그먼트 나레이션(muxSegmentAudio는 믹싱 없이
+    // 그대로 사용)보다 훅 나레이션이 눈에 띄게 작게 들렸습니다. normalize=0으로 이를
+    // 끄고, 그 대신 드럼 히트와 나레이션 피크가 겹치는 순간 소리가 깨지지 않도록
+    // alimiter로 윗부분만 눌러줍니다(buildDrumHit() 내부에서 쓰는 것과 같은 패턴).
+    `${mixInputs}amix=inputs=${n + 1}:duration=longest:dropout_transition=0:normalize=0[mixedraw]`,
+    `[mixedraw]alimiter=limit=0.95[mixed]`,
     `[mixed]apad,atrim=0:${totalDurationSec.toFixed(3)}[out]`,
   ].join(';');
 
@@ -943,6 +1229,7 @@ export async function assembleVideo({ imagePath, segments, painting, workDir, ho
         revealSegments,
         hookAudioPath: hook.audioPath,
         hookDurationSec: hook.durationSec,
+        hookText: hook.text,
         workDir,
       });
       clipPaths.push(hookResult.clipPath);
@@ -977,6 +1264,8 @@ export async function assembleVideo({ imagePath, segments, painting, workDir, ho
       imgHeight,
       bbox: seg.bbox,
       bboxTo: seg.bboxTo,
+      cuts: seg.cuts,
+      narration: seg.narration,
       durationSec: seg.durationSec,
       outPath: rawVideo,
       titleOverlay,
@@ -1042,6 +1331,102 @@ export async function assembleVideo({ imagePath, segments, painting, workDir, ho
   console.log('[video-builder] 썸네일 완료');
 
   return { finalPath, srtPath, thumbnailPath };
+}
+
+/**
+ * "두 편으로 나누기"로 만든 1부/2부 쇼츠 대본을 하나로 합친 뒤, 가로(16:9) 일반
+ * 동영상 하나로 조립합니다 (scripts/build-split-regular-video.mjs가 호출). assembleVideo()
+ * 와 거의 같은 구조지만, 쇼츠 전용 "훅 몽타주"는 넣지 않고, WIDTH/HEIGHT를 이 함수가
+ * 끝날 때까지만 LANDSCAPE_WIDTH/LANDSCAPE_HEIGHT로 바꿔둡니다 — buildSegmentClip/
+ * buildPannedSegmentClip/buildSceneCutSegmentClip/buildTitleCard/buildThumbnail이 모두
+ * 이 모듈 레벨 WIDTH/HEIGHT를 그대로 참조하므로, 따로 손대지 않고도 가로 화면으로
+ * 렌더링됩니다. 이 모듈은 한 번에 하나의 영상만 조립하므로(병렬 실행 없음) 안전합니다.
+ *
+ * segments의 각 항목은 bbox가 이미 가로용으로 검증/보정되어 있고, audioPath/durationSec도
+ * 이미 채워져 있다고 가정합니다(호출자가 TTS를 먼저 생성해둡니다).
+ *
+ * @returns {{ finalPath: string, srtPath: string, thumbnailPath: string }}
+ */
+export async function assembleRegularVideo({ imagePath, segments, painting, workDir }) {
+  const savedWidth = WIDTH;
+  const savedHeight = HEIGHT;
+  WIDTH = LANDSCAPE_WIDTH;
+  HEIGHT = LANDSCAPE_HEIGHT;
+
+  try {
+    fs.mkdirSync(workDir, { recursive: true });
+    const { width: imgWidth, height: imgHeight } = await getImageDimensions(imagePath);
+
+    const clipPaths = [];
+
+    for (let i = 0; i < segments.length; i++) {
+      const seg = segments[i];
+      const rawVideo = path.join(workDir, `seg-${i}-video.mp4`);
+      const finalSeg = path.join(workDir, `seg-${i}-final.mp4`);
+      console.log(`[video-builder] (일반 동영상) 세그먼트 ${i + 1}/${segments.length} 영상 조립 중... ("${seg.focus || seg.narration.slice(0, 20)}")`);
+
+      const titleOverlay = i === 0
+        ? {
+            lines: [painting.title, `${painting.artistDisplayName}${painting.objectDate ? ' · ' + painting.objectDate : ''}`],
+            badgeText: 'HIDDEN MEANING',
+            displaySec: Math.min(INTRO_DURATION_SEC, seg.durationSec),
+          }
+        : undefined;
+
+      await buildSegmentClip({
+        imagePath,
+        imgWidth,
+        imgHeight,
+        bbox: seg.bbox,
+        bboxTo: seg.bboxTo,
+        cuts: seg.cuts,
+        narration: seg.narration,
+        durationSec: seg.durationSec,
+        outPath: rawVideo,
+        titleOverlay,
+      });
+      await muxSegmentAudio({ videoPath: rawVideo, audioPath: seg.audioPath, outPath: finalSeg });
+      fs.rmSync(rawVideo, { force: true });
+      clipPaths.push(finalSeg);
+      console.log(`[video-builder] (일반 동영상) 세그먼트 ${i + 1}/${segments.length} 완료`);
+    }
+
+    console.log('[video-builder] (일반 동영상) 아웃트로 카드 만드는 중...');
+    const outroPath = path.join(workDir, 'outro.mp4');
+    await buildTitleCard({
+      imagePath,
+      lines: ['Look closer next time.', 'Follow for more hidden details\nin famous paintings.'],
+      durationSec: 3,
+      outPath: outroPath,
+    });
+    clipPaths.push(outroPath);
+    console.log('[video-builder] (일반 동영상) 아웃트로 카드 완료');
+
+    console.log(`[video-builder] (일반 동영상) 전체 클립 ${clipPaths.length}개 이어붙이는 중...`);
+    const finalPath = path.join(workDir, 'final.mp4');
+    await concatClips(clipPaths, finalPath);
+    console.log('[video-builder] (일반 동영상) 전체 영상 조립 완료');
+
+    const bgmMixedPath = path.join(workDir, 'final-with-bgm.mp4');
+    const bgmApplied = await addBackgroundMusic({ videoPath: finalPath, outPath: bgmMixedPath });
+    if (bgmApplied) {
+      fs.rmSync(finalPath, { force: true });
+      fs.renameSync(bgmMixedPath, finalPath);
+      console.log('[video-builder] (일반 동영상) 배경음악 적용 완료');
+    }
+
+    const srtPath = path.join(workDir, 'captions.srt');
+    fs.writeFileSync(srtPath, buildSrt(segments, 0));
+
+    const thumbnailPath = path.join(workDir, 'thumbnail.jpg');
+    await buildThumbnail({ imagePath, topBadgeText: 'HIDDEN MEANING', outPath: thumbnailPath });
+    console.log('[video-builder] (일반 동영상) 썸네일 완료');
+
+    return { finalPath, srtPath, thumbnailPath };
+  } finally {
+    WIDTH = savedWidth;
+    HEIGHT = savedHeight;
+  }
 }
 
 

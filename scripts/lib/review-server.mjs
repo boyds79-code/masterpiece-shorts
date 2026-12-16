@@ -5,7 +5,7 @@ import { execFile } from 'node:child_process';
 
 import { buildEditorHtml } from './review-editor.mjs';
 import { buildCandidatePickerHtml } from './candidate-picker.mjs';
-import { clampBbox, generateVideoScript } from './anthropic.mjs';
+import { clampBbox, generateVideoScript, recheckCandidateLocation } from './anthropic.mjs';
 
 // generate-review.mjs가 후보 디테일(candidates.json)을 만든 직후 이 서버를 띄웁니다.
 // 정적 파일(file://)로 열면 브라우저가 로컬 디스크에 직접 쓰거나 서버 프로세스를 실행할
@@ -271,6 +271,49 @@ export function startReviewServer({ reviewDir, imageFile = 'original.jpg' }) {
         return;
       }
 
+      if (req.method === 'POST' && req.url === '/recheck-candidate-location') {
+        const body = await readBody(req);
+        let parsed;
+        try {
+          parsed = JSON.parse(body);
+        } catch {
+          sendJson(res, 400, { error: '잘못된 JSON입니다.' });
+          return;
+        }
+        if (!fs.existsSync(candidatesPath) || !fs.existsSync(visionPath)) {
+          sendJson(res, 410, { error: '리뷰 파일을 찾을 수 없습니다.' });
+          return;
+        }
+        const candidatesData = readJson(candidatesPath);
+        const candidate = candidatesData.candidates.find((c) => c.id === parsed.id);
+        if (!candidate) {
+          sendJson(res, 404, { error: '해당 후보를 찾을 수 없습니다.' });
+          return;
+        }
+        try {
+          const result = await recheckCandidateLocation({
+            focus: candidate.focus,
+            teaser: candidate.teaser,
+            currentBbox: candidate.bbox,
+            imageBufferForVision: fs.readFileSync(visionPath),
+            imageMediaType: 'image/jpeg',
+            apiKey: process.env.ANTHROPIC_API_KEY,
+            model: process.env.CLAUDE_MODEL,
+          });
+          if (result.found) {
+            candidate.bbox = result.bbox;
+            delete candidate.locationUnsure;
+            delete candidate.locationUnsureReason;
+            fs.writeFileSync(candidatesPath, JSON.stringify(candidatesData, null, 2) + '\n');
+          }
+          sendJson(res, 200, result);
+        } catch (err) {
+          console.error('[review-server] 후보 위치 재확인 실패:', err);
+          sendJson(res, 500, { error: err.message });
+        }
+        return;
+      }
+
       if (req.method === 'POST' && req.url === '/save') {
         const body = await readBody(req);
         let updated;
@@ -289,6 +332,11 @@ export function startReviewServer({ reviewDir, imageFile = 'original.jpg' }) {
           // bboxTo(패닝/틸트 도착 지점)는 있을 때만 clamp합니다 — 패닝이 꺼진 구간은
           // undefined이므로 그대로 둡니다.
           if (seg.bboxTo) seg.bboxTo = clampBbox(seg.bboxTo);
+          // cuts(컷 모드로 전환된 구간의 장면별 bbox 목록)도 있을 때만, 각 장면의 bbox를
+          // 하나씩 clamp합니다 — bboxTo와 마찬가지로 꺼져 있는 구간은 없거나 빈 배열입니다.
+          if (Array.isArray(seg.cuts)) {
+            seg.cuts = seg.cuts.map((c) => ({ ...c, bbox: clampBbox(c.bbox) }));
+          }
         }
         fs.writeFileSync(scriptPath, JSON.stringify(updated, null, 2) + '\n');
         sendJson(res, 200, { ok: true });

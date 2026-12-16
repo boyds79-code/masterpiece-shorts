@@ -130,10 +130,31 @@ export async function generateNarrationAudio({ text, apiKey, model, voice, outPa
     },
   };
 
-  const data = await callGeminiTts({ url, body });
-  const part = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+  const NON_RETRYABLE_FINISH_REASONS = new Set(['SAFETY', 'PROHIBITED_CONTENT', 'RECITATION']);
+  const MAX_AUDIO_ATTEMPTS = 3;
+  let data;
+  let part;
+  for (let attempt = 1; attempt <= MAX_AUDIO_ATTEMPTS; attempt++) {
+    data = await callGeminiTts({ url, body });
+    part = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+    if (part) break;
+
+    const finishReason = data.candidates?.[0]?.finishReason;
+    if (finishReason && NON_RETRYABLE_FINISH_REASONS.has(finishReason)) {
+      throw new Error(
+        `Gemini TTS가 이 나레이션을 콘텐츠 정책(${finishReason})으로 거부했습니다 — 문구를 바꿔야 합니다: ` +
+          JSON.stringify(data).slice(0, 500)
+      );
+    }
+    if (attempt < MAX_AUDIO_ATTEMPTS) {
+      console.log(
+        `[gemini-tts]   ⏳ 오디오 데이터 없이 응답이 와서(finishReason: ${finishReason || '없음'}) 다시 시도합니다 (${attempt}/${MAX_AUDIO_ATTEMPTS})...`
+      );
+      await sleep(3000);
+    }
+  }
   if (!part) {
-    throw new Error('Gemini TTS 응답에서 오디오 데이터를 찾지 못했습니다: ' + JSON.stringify(data).slice(0, 500));
+    throw new Error('Gemini TTS 응답에서 오디오 데이터를 찾지 못했습니다 (재시도 다 씀): ' + JSON.stringify(data).slice(0, 500));
   }
 
   const pcmBuffer = Buffer.from(part.inlineData.data, 'base64');

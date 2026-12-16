@@ -131,6 +131,41 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
   }
   .pan-toggle:hover { background: #ece9e2; }
   .coords-mini.to-mini { color: #888; }
+  .cut-check-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: #555;
+    margin-top: 6px;
+    cursor: pointer;
+  }
+  .cut-list { margin-top: 6px; }
+  .cut-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #555;
+    margin-top: 4px;
+  }
+  .cut-row-label { flex: 1 1 auto; }
+  .cut-pick-btn, .cut-remove-btn, .add-cut-btn {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    background: #f5f4f0;
+    color: #444;
+    cursor: pointer;
+  }
+  .cut-pick-btn:hover, .cut-remove-btn:hover, .add-cut-btn:hover { background: #ece9e2; }
+  .add-cut-btn { margin-top: 4px; }
+  .narration .word { cursor: default; }
+  .narration.armed .word { cursor: pointer; border-radius: 2px; }
+  .narration.armed .word:hover { background: #fff1c2; }
+  .narration .word.trigger { font-weight: 700; }
   .sidebar {
     flex: 1 1 340px;
     max-width: 420px;
@@ -225,7 +260,7 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
 <body>
 <header>
   <h1>확대 위치(bbox) 검토 — ${escapeHtml(painting?.title || '(제목 없음)')}${painting?.artistDisplayName ? ' · ' + escapeHtml(painting.artistDisplayName) : ''}</h1>
-  <p>박스를 드래그해서 옮기고, 오른쪽 아래 동그란 손잡이로 크기를 조절하세요. 크기를 조절할 때는 항상 실제 영상 화면 비율(9:16)로 고정되므로, 박스 모양 그대로가 최종 영상에서 보일 확대 화면입니다. 겹쳐서 안 잡히면 오른쪽 목록에서 해당 번호를 클릭하면 그 박스가 맨 위로 올라와 바로 조작할 수 있습니다. 회색 점선은 "전체 화면" 구간(도입/맥락/마무리)이라 수정할 필요가 없습니다. 각 구간 아래의 "패닝(이동) 추가" 버튼을 누르면 점선 박스(도착 지점)가 하나 더 생깁니다 — 두 박스를 각각 원하는 위치/크기로 두면 시작 박스에서 도착 박스로 화면이 서서히 이동하는 패닝(또는 틸트) 영상이 만들어집니다. 두 박스를 잇는 얇은 선은 이동 방향을 보여주기 위한 안내선일 뿐, 실제 영상에는 나오지 않습니다.</p>
+  <p>박스를 드래그해서 옮기고, 오른쪽 아래 동그란 손잡이로 크기를 조절하세요. 크기를 조절할 때는 항상 실제 영상 화면 비율(9:16)로 고정되므로, 박스 모양 그대로가 최종 영상에서 보일 확대 화면입니다. 겹쳐서 안 잡히면 오른쪽 목록에서 해당 번호를 클릭하면 그 박스가 맨 위로 올라와 바로 조작할 수 있습니다. 회색 점선은 "전체 화면" 구간(도입/맥락/마무리)이라 수정할 필요가 없습니다. 각 구간 아래의 "패닝(이동) 추가" 버튼을 누르면 점선 박스(도착 지점)가 하나 더 생깁니다 — 두 박스를 각각 원하는 위치/크기로 두면 시작 박스에서 도착 박스로 화면이 서서히 이동하는 패닝(또는 틸트) 영상이 만들어집니다. 두 박스를 잇는 얇은 선은 이동 방향을 보여주기 위한 안내선일 뿐, 실제 영상에는 나오지 않습니다. 패닝이 켜진 구간에서 "패닝 대신 화면 전환(컷)으로 바꾸기"를 체크하면, 서서히 이동하는 대신 나레이션 중 원하는 단어 지점에서 화면이 바로 전환되도록 바꿀 수 있습니다 — "+ 컷 추가"로 전환을 여러 번(장면을 3개 이상) 넣을 수도 있습니다.</p>
 </header>
 <div class="layout">
   <div class="stage">
@@ -270,8 +305,31 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
   // working: 화면에서 편집 중인 사본 (bbox만 다룸). narration/focus 등 나머지 필드는
   // 저장 시 ORIGINAL을 deep-copy해서 bbox만 덮어씁니다.
   let working = ORIGINAL.segments.map((s) => ({ ...s.bbox }));
-  // workingTo: 패닝/틸트가 켜진 구간의 "도착 지점" bbox. 패닝이 꺼진 구간은 null입니다.
-  let workingTo = ORIGINAL.segments.map((s) => (s.bboxTo ? { ...s.bboxTo } : null));
+  // cutMode: 구간별로 "패닝 대신 컷(화면 전환)"이 켜져 있는지. 켜져 있으면 workingTo 대신
+  // workingCuts를 씁니다(둘은 항상 상호배타적 — 동시에 둘 다 값이 있는 상태는 만들지 않음).
+  let cutMode = ORIGINAL.segments.map((s) => Array.isArray(s.cuts) && s.cuts.length > 0);
+  // workingCuts: 컷 모드일 때, 두 번째 장면부터의 각 장면 { bbox, atWordIndex(나레이션에서
+  // 이 장면으로 전환되는 단어 인덱스, 0부터 시작) } 목록. 컷 모드가 아니면 빈 배열입니다.
+  let workingCuts = ORIGINAL.segments.map((s) =>
+    Array.isArray(s.cuts) ? s.cuts.map((c) => ({ bbox: { ...c.bbox }, atWordIndex: c.atWordIndex })) : []
+  );
+  // workingTo: 패닝/틸트가 켜진 구간의 "도착 지점" bbox. 패닝이 꺼진 구간이나 컷 모드인
+  // 구간은 null입니다.
+  let workingTo = ORIGINAL.segments.map((s) =>
+    (s.bboxTo && !(Array.isArray(s.cuts) && s.cuts.length > 0)) ? { ...s.bboxTo } : null
+  );
+  // armedCutFor: "전환 단어 선택" 버튼을 눌러, 나레이션의 다음 단어 클릭을 기다리는 중인
+  // 컷 { seg, cutIndex } | null.
+  let armedCutFor = null;
+
+  function splitWords(text) {
+    return String(text || '').trim().split(/\\s+/).filter(Boolean);
+  }
+
+  function defaultWordIndexFor(i, k, totalCuts) {
+    const n = Math.max(1, splitWords(ORIGINAL.segments[i].narration).length);
+    return Math.min(n - 1, Math.max(1, Math.round((n * (k + 1)) / (totalCuts + 1))));
+  }
 
   const stage = document.getElementById('stage');
   const img = document.getElementById('img');
@@ -295,12 +353,27 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
   // 모두보다 위로 올리려면 그 최댓값보다 큰 값에서부터 시작해야 합니다.
   let topZ = ORIGINAL.segments.length + 1;
 
-  // which: 'from'(시작 지점, 기존 단일 박스) 또는 'to'(패닝 도착 지점, 있을 때만).
-  function applyBoxStyle(i, which) {
+  // kind: 'from'(시작 지점) | 'to'(패닝 도착 지점) | 'cut'(컷 모드의 N번째 장면, cutIndex 필요).
+  function boxValue(i, kind, cutIndex) {
+    if (kind === 'from') return working[i];
+    if (kind === 'to') return workingTo[i];
+    return workingCuts[i][cutIndex] ? workingCuts[i][cutIndex].bbox : null;
+  }
+  function setBoxValue(i, kind, cutIndex, v) {
+    if (kind === 'from') { working[i] = v; return; }
+    if (kind === 'to') { workingTo[i] = v; return; }
+    if (workingCuts[i][cutIndex]) workingCuts[i][cutIndex].bbox = v;
+  }
+  function findBoxEntry(i, kind, cutIndex) {
     const entry = boxEls[i];
-    if (!entry) return;
-    const target = which === 'to' ? entry.to : entry.from;
-    const b = which === 'to' ? workingTo[i] : working[i];
+    if (!entry) return null;
+    if (kind === 'from') return entry.from;
+    return entry.extras.find((ex) => ex.kind === kind && ex.cutIndex === cutIndex) || null;
+  }
+
+  function applyBoxStyle(i, kind, cutIndex) {
+    const target = findBoxEntry(i, kind, cutIndex);
+    const b = boxValue(i, kind, cutIndex);
     if (!target || !b) return;
     const { el, coordsEl } = target;
     el.style.left = (b.x * 100) + '%';
@@ -308,37 +381,41 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
     el.style.width = (b.w * 100) + '%';
     el.style.height = (b.h * 100) + '%';
     coordsEl.textContent = fmt(b);
-    if (which === 'to') {
+    if (kind === 'to') {
       const toMini = segEls[i]?.querySelector('.to-mini');
       if (toMini) toMini.textContent = '도착: ' + fmt(b);
-    } else {
+    } else if (kind === 'from') {
       const mini = segEls[i]?.querySelector('.coords-mini:not(.to-mini)');
       if (mini) mini.textContent = fmt(b);
     }
-    updatePanLine(i);
+    updatePanLines(i);
   }
 
-  // 두 박스(from/to)의 중심을 잇는 안내선의 위치/길이/각도를 stage의 실제 렌더링
-  // 크기(px) 기준으로 계산합니다 — 그림이 정사각형이 아니라서 %만으로는 각도가
-  // 틀어지기 때문에 반드시 실제 픽셀 크기로 변환해야 합니다.
-  function updatePanLine(i) {
+  // from 박스에서 시작해 extras(패닝 도착 지점 1개, 또는 컷 모드의 장면들)를 순서대로 잇는
+  // 안내선 체인을 stage의 실제 렌더링 크기(px) 기준으로 계산합니다 — 그림이 정사각형이
+  // 아니라서 %만으로는 각도가 틀어지기 때문에 반드시 실제 픽셀 크기로 변환해야 합니다.
+  function updatePanLines(i) {
     const entry = boxEls[i];
-    if (!entry || !entry.line) return;
-    const bFrom = working[i];
-    const bTo = workingTo[i];
-    if (!bFrom || !bTo) return;
+    if (!entry || !entry.lines || entry.lines.length === 0) return;
+    const chain = [working[i], ...entry.extras.map((ex) => boxValue(i, ex.kind, ex.cutIndex))];
     const rect = stage.getBoundingClientRect();
-    const x0 = (bFrom.x + bFrom.w / 2) * rect.width;
-    const y0 = (bFrom.y + bFrom.h / 2) * rect.height;
-    const x1 = (bTo.x + bTo.w / 2) * rect.width;
-    const y1 = (bTo.y + bTo.h / 2) * rect.height;
-    const dx = x1 - x0, dy = y1 - y0;
-    const len = Math.sqrt(dx * dx + dy * dy);
-    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
-    entry.line.style.left = x0 + 'px';
-    entry.line.style.top = y0 + 'px';
-    entry.line.style.width = len + 'px';
-    entry.line.style.transform = 'rotate(' + angle + 'deg)';
+    for (let s = 0; s < entry.lines.length; s++) {
+      const bFrom = chain[s];
+      const bTo = chain[s + 1];
+      const lineEl = entry.lines[s];
+      if (!bFrom || !bTo || !lineEl) continue;
+      const x0 = (bFrom.x + bFrom.w / 2) * rect.width;
+      const y0 = (bFrom.y + bFrom.h / 2) * rect.height;
+      const x1 = (bTo.x + bTo.w / 2) * rect.width;
+      const y1 = (bTo.y + bTo.h / 2) * rect.height;
+      const dx = x1 - x0, dy = y1 - y0;
+      const len = Math.sqrt(dx * dx + dy * dy);
+      const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+      lineEl.style.left = x0 + 'px';
+      lineEl.style.top = y0 + 'px';
+      lineEl.style.width = len + 'px';
+      lineEl.style.transform = 'rotate(' + angle + 'deg)';
+    }
   }
 
   function selectSegment(i) {
@@ -349,10 +426,10 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
         entry.from.el.classList.toggle('selected', isSel);
         if (isSel) entry.from.el.style.zIndex = String(topZ);
       }
-      if (entry.to) {
-        entry.to.el.classList.toggle('selected', isSel);
-        if (isSel) entry.to.el.style.zIndex = String(topZ);
-      }
+      entry.extras.forEach((ex) => {
+        ex.el.classList.toggle('selected', isSel);
+        if (isSel) ex.el.style.zIndex = String(topZ);
+      });
     });
     segEls.forEach((el, idx) => el.classList.toggle('selected', idx === i));
   }
@@ -390,14 +467,16 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
       const coords = document.createElement('div');
       coords.className = 'coords';
 
-      let toEntry = null;
-      let lineEl = null;
+      // extras: from 뒤에 이어지는 박스들. 패닝이면 1개(도착 지점), 컷 모드면 1개 이상
+      // (컷마다 하나씩, 순서대로 화면이 전환됨). 둘 다 꺼져 있으면 빈 배열입니다.
+      const extras = [];
+      const lines = [];
 
       if (!full) {
         const tag = document.createElement('div');
         tag.className = 'tag';
         tag.style.background = color;
-        tag.textContent = String(i + 1) + (workingTo[i] ? ' →' : '');
+        tag.textContent = String(i + 1) + (cutMode[i] ? ' (컷)' : (workingTo[i] ? ' →' : ''));
         el.appendChild(tag);
         el.appendChild(coords);
 
@@ -407,71 +486,75 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
         attachDrag(el, i, 'from');
         attachResize(handle, i, 'from');
 
-        if (workingTo[i]) {
-          const toEl = document.createElement('div');
-          toEl.className = 'box to-box';
-          toEl.dataset.seg = String(i);
-          toEl.dataset.which = 'to';
-          toEl.style.color = color;
-          toEl.style.borderColor = color;
-          toEl.style.borderStyle = 'dashed';
-          toEl.style.zIndex = String(i + 1);
+        const specs = cutMode[i]
+          ? workingCuts[i].map((_, k) => ({ kind: 'cut', cutIndex: k, label: '컷' + (k + 1) }))
+          : (workingTo[i] ? [{ kind: 'to', cutIndex: -1, label: '도착' }] : []);
 
-          const toTag = document.createElement('div');
-          toTag.className = 'tag';
-          toTag.style.background = color;
-          toTag.textContent = String(i + 1) + ' 도착';
-          toEl.appendChild(toTag);
+        specs.forEach((spec) => {
+          const extraEl = document.createElement('div');
+          extraEl.className = 'box to-box';
+          extraEl.dataset.seg = String(i);
+          extraEl.dataset.which = spec.kind;
+          extraEl.style.color = color;
+          extraEl.style.borderColor = color;
+          extraEl.style.borderStyle = 'dashed';
+          extraEl.style.zIndex = String(i + 1);
 
-          const toCoords = document.createElement('div');
-          toCoords.className = 'coords';
-          toEl.appendChild(toCoords);
+          const extraTag = document.createElement('div');
+          extraTag.className = 'tag';
+          extraTag.style.background = color;
+          extraTag.textContent = spec.kind === 'cut' ? (String(i + 1) + '컷 ' + (spec.cutIndex + 1)) : (String(i + 1) + ' ' + spec.label);
+          extraEl.appendChild(extraTag);
 
-          const toHandle = document.createElement('div');
-          toHandle.className = 'handle';
-          toEl.appendChild(toHandle);
-          attachDrag(toEl, i, 'to');
-          attachResize(toHandle, i, 'to');
+          const extraCoords = document.createElement('div');
+          extraCoords.className = 'coords';
+          extraEl.appendChild(extraCoords);
 
-          stage.appendChild(toEl);
-          toEntry = { el: toEl, coordsEl: toCoords };
+          const extraHandle = document.createElement('div');
+          extraHandle.className = 'handle';
+          extraEl.appendChild(extraHandle);
+          attachDrag(extraEl, i, spec.kind, spec.cutIndex);
+          attachResize(extraHandle, i, spec.kind, spec.cutIndex);
 
-          lineEl = document.createElement('div');
+          stage.appendChild(extraEl);
+          extras.push({ el: extraEl, coordsEl: extraCoords, kind: spec.kind, cutIndex: spec.cutIndex });
+
+          const lineEl = document.createElement('div');
           lineEl.className = 'pan-line';
           lineEl.dataset.seg = String(i);
           lineEl.style.background = color;
           stage.appendChild(lineEl);
-        }
+          lines.push(lineEl);
+        });
       }
 
       stage.appendChild(el);
-      boxEls.push({ from: { el, coordsEl: coords }, to: toEntry, line: lineEl });
+      boxEls.push({ from: { el, coordsEl: coords }, extras, lines });
       applyBoxStyle(i, 'from');
-      if (toEntry) applyBoxStyle(i, 'to');
+      extras.forEach((ex) => applyBoxStyle(i, ex.kind, ex.cutIndex));
     });
   }
 
-  // which: 'from' 또는 'to' — 드래그 대상이 시작 박스인지 패닝 도착 박스인지.
-  function attachDrag(boxEl, i, which) {
+  // kind: 'from' | 'to' | 'cut'(cutIndex와 함께) — 드래그 대상이 어느 박스인지.
+  function attachDrag(boxEl, i, kind, cutIndex) {
     boxEl.addEventListener('pointerdown', (e) => {
       if (e.target.classList.contains('handle')) return; // 리사이즈 핸들 쪽은 attachResize가 처리
       e.preventDefault();
       selectSegment(i);
       boxEl.setPointerCapture(e.pointerId);
       const rect = stage.getBoundingClientRect();
-      const store = which === 'to' ? workingTo : working;
-      const b0 = { ...store[i] };
+      const b0 = { ...boxValue(i, kind, cutIndex) };
       const startX = e.clientX, startY = e.clientY;
 
       function onMove(ev) {
         const dx = (ev.clientX - startX) / rect.width;
         const dy = (ev.clientY - startY) / rect.height;
-        store[i] = {
-          ...store[i],
+        setBoxValue(i, kind, cutIndex, {
+          ...b0,
           x: clamp(b0.x + dx, 0, 1 - b0.w),
           y: clamp(b0.y + dy, 0, 1 - b0.h),
-        };
-        applyBoxStyle(i, which);
+        });
+        applyBoxStyle(i, kind, cutIndex);
       }
       function onUp() {
         boxEl.releasePointerCapture(e.pointerId);
@@ -483,18 +566,17 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
     });
   }
 
-  // which: 'from' 또는 'to' — 리사이즈 대상이 시작 박스인지 패닝 도착 박스인지.
-  // 두 박스 모두 같은 lockedRatio(9:16)로 고정되어야 두 지점 사이를 이동하는 동안
+  // kind: 'from' | 'to' | 'cut'(cutIndex와 함께) — 리사이즈 대상이 어느 박스인지.
+  // 모든 박스가 같은 lockedRatio(9:16)로 고정되어야 장면이 전환/이동되는 동안
   // 화면 비율이 어긋나지 않습니다.
-  function attachResize(handle, i, which) {
+  function attachResize(handle, i, kind, cutIndex) {
     handle.addEventListener('pointerdown', (e) => {
       e.stopPropagation();
       e.preventDefault();
       selectSegment(i);
       handle.setPointerCapture(e.pointerId);
       const rect = stage.getBoundingClientRect();
-      const store = which === 'to' ? workingTo : working;
-      const b0 = { ...store[i] };
+      const b0 = { ...boxValue(i, kind, cutIndex) };
       const startX = e.clientX, startY = e.clientY;
 
       function onMove(ev) {
@@ -517,8 +599,8 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
           h = MIN_SIZE;
           w = clamp(h * lockedRatio, MIN_SIZE, maxW);
         }
-        store[i] = { ...store[i], w, h };
-        applyBoxStyle(i, which);
+        setBoxValue(i, kind, cutIndex, { ...b0, w, h });
+        applyBoxStyle(i, kind, cutIndex);
       }
       function onUp() {
         handle.releasePointerCapture(e.pointerId);
@@ -556,16 +638,86 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
   }
 
   function togglePan(i) {
-    if (workingTo[i]) {
+    if (workingTo[i] || cutMode[i]) {
+      if (cutMode[i] && workingCuts[i].length > 1) {
+        const ok = window.confirm('컷이 ' + workingCuts[i].length + '개 지정되어 있습니다. 패닝을 끄면 모두 사라집니다. 계속할까요?');
+        if (!ok) return;
+      }
       workingTo[i] = null;
+      cutMode[i] = false;
+      workingCuts[i] = [];
     } else {
       const { from, to } = defaultPanTarget(working[i]);
       working[i] = from;
       workingTo[i] = to;
     }
+    armedCutFor = null;
     buildBoxes();
     buildSidebar();
     selectSegment(i);
+  }
+
+  // 패닝의 도착 지점을 그대로 "컷 1"로 옮기거나(켤 때), 마지막 컷을 다시 도착 지점으로
+  // 되돌립니다(끌 때) — 어느 쪽이든 박스 위치/크기는 그대로 유지됩니다.
+  function toggleCutMode(i) {
+    if (!workingTo[i] && !cutMode[i]) return; // 방어적: 패닝이 꺼져 있으면 체크박스 자체가 안 보임
+    if (cutMode[i]) {
+      if (workingCuts[i].length > 1) {
+        const ok = window.confirm('컷이 ' + workingCuts[i].length + '개 지정되어 있습니다. 패닝으로 되돌리면 마지막 컷 하나만 남고 나머지는 사라집니다. 계속할까요?');
+        if (!ok) return;
+      }
+      const last = workingCuts[i][workingCuts[i].length - 1];
+      if (last) workingTo[i] = { ...last.bbox };
+      cutMode[i] = false;
+      workingCuts[i] = [];
+    } else {
+      cutMode[i] = true;
+      workingCuts[i] = [{ bbox: { ...workingTo[i] }, atWordIndex: defaultWordIndexFor(i, 0, 1) }];
+      workingTo[i] = null;
+    }
+    armedCutFor = null;
+    buildBoxes();
+    buildSidebar();
+    selectSegment(i);
+  }
+
+  // 컷을 하나 더 추가합니다 — 새 박스는 일단 마지막 박스와 같은 위치/크기로 시작해서
+  // 사용자가 드래그로 옮기게 하고, 기본 전환 단어는 나레이션 전체에 고르게 분산시킵니다.
+  function addCut(i) {
+    const cuts = workingCuts[i];
+    const lastBbox = cuts.length ? cuts[cuts.length - 1].bbox : working[i];
+    const k = cuts.length;
+    cuts.push({ bbox: { ...lastBbox }, atWordIndex: defaultWordIndexFor(i, k, k + 1) });
+    buildBoxes();
+    buildSidebar();
+    selectSegment(i);
+  }
+
+  // 컷 하나를 삭제합니다. 마지막 남은 컷까지 지우면 컷 모드 자체를 끄고(패닝도 함께
+  // 꺼서) "패닝은 켜져 있는데 도착 박스가 없는" 어중간한 상태를 만들지 않습니다.
+  function removeCut(i, k) {
+    workingCuts[i].splice(k, 1);
+    if (workingCuts[i].length === 0) {
+      cutMode[i] = false;
+      workingTo[i] = null;
+    }
+    if (armedCutFor && armedCutFor.seg === i) armedCutFor = null;
+    buildBoxes();
+    buildSidebar();
+    selectSegment(i);
+  }
+
+  // "전환 단어 선택" 버튼 — 다시 누르면 선택 대기를 취소합니다.
+  function armWordPick(i, k) {
+    armedCutFor = (armedCutFor && armedCutFor.seg === i && armedCutFor.cutIndex === k) ? null : { seg: i, cutIndex: k };
+    buildSidebar();
+  }
+
+  function pickWord(i, wordIdx) {
+    if (!armedCutFor || armedCutFor.seg !== i) return;
+    workingCuts[i][armedCutFor.cutIndex].atWordIndex = wordIdx;
+    armedCutFor = null;
+    buildSidebar();
   }
 
   function buildSidebar() {
@@ -574,24 +726,57 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
     ORIGINAL.segments.forEach((seg, i) => {
       const full = isFull(working[i]);
       const hasPan = !!workingTo[i];
+      const isCut = cutMode[i];
+      const panActive = hasPan || isCut;
+      const color = PALETTE[i % PALETTE.length];
       const div = document.createElement('div');
       div.className = 'seg';
       div.innerHTML =
-        '<span class="idx' + (full ? ' full' : '') + '" style="' + (full ? '' : 'background:' + PALETTE[i % PALETTE.length]) + '">' + (i + 1) + '</span>' +
+        '<span class="idx' + (full ? ' full' : '') + '" style="' + (full ? '' : 'background:' + color) + '">' + (i + 1) + '</span>' +
         '<span class="focus"></span>' +
         (full ? '<div class="full-note">전체 화면 (도입/맥락/마무리) — 수정 불필요</div>' : '<div class="coords-mini" style="font-size:11px;color:#888;margin-top:2px;"></div>') +
         '<div class="narration"></div>' +
         (full ? '' :
           '<div class="pan-row">' +
-          '<button class="pan-toggle" type="button">' + (hasPan ? '패닝 끄기' : '패닝(이동) 추가') + '</button>' +
+          '<button class="pan-toggle" type="button">' + (panActive ? '패닝 끄기' : '패닝(이동) 추가') + '</button>' +
           (hasPan ? '<div class="coords-mini to-mini" style="font-size:11px;margin-top:2px;"></div>' : '') +
-          '</div>');
+          (panActive ?
+            '<label class="cut-check-row"><input type="checkbox" class="cut-check"' + (isCut ? ' checked' : '') + '> 패닝 대신 화면 전환(컷)으로 바꾸기</label>'
+            : '') +
+          '</div>' +
+          (isCut ? '<div class="cut-list"></div>' : ''));
       div.querySelector('.focus').textContent = seg.focus || '(focus 없음)';
-      div.querySelector('.narration').textContent = seg.narration || '';
       const mini = div.querySelector('.coords-mini:not(.to-mini)');
       if (mini) mini.textContent = fmt(working[i]);
       const toMini = div.querySelector('.to-mini');
       if (toMini) toMini.textContent = '도착: ' + fmt(workingTo[i]);
+
+      // 나레이션: 컷 모드일 때는 단어를 클릭 가능한 span으로 감싸서, "전환 단어 선택"으로
+      // 무장된 컷이 있으면 클릭한 단어가 그 컷의 트리거가 되도록 합니다.
+      const narrationEl = div.querySelector('.narration');
+      if (isCut) {
+        const words = splitWords(seg.narration);
+        const triggerOf = {};
+        workingCuts[i].forEach((c, k) => { if (Number.isInteger(c.atWordIndex)) triggerOf[c.atWordIndex] = k; });
+        const armed = armedCutFor && armedCutFor.seg === i;
+        narrationEl.classList.toggle('armed', !!armed);
+        narrationEl.innerHTML = words.map((w, idx) => {
+          const k = triggerOf[idx];
+          const cls = 'word' + (k !== undefined ? ' trigger' : '');
+          const style = k !== undefined ? ' style="border-bottom:3px solid ' + color + '"' : '';
+          const title = k !== undefined ? ' title="' + (i + 1) + '컷 ' + (k + 1) + ' 전환 지점"' : '';
+          return '<span class="' + cls + '" data-idx="' + idx + '"' + style + title + '>' + escapeForHtml(w) + '</span>';
+        }).join(' ');
+        narrationEl.querySelectorAll('.word').forEach((wordEl) => {
+          wordEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            pickWord(i, Number(wordEl.dataset.idx));
+          });
+        });
+      } else {
+        narrationEl.textContent = seg.narration || '';
+      }
+
       const panBtn = div.querySelector('.pan-toggle');
       if (panBtn) {
         // 패닝 토글은 행 클릭(선택)과 별개의 동작이므로 클릭 이벤트가 상위 div로
@@ -601,6 +786,52 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
           togglePan(i);
         });
       }
+      const cutCheck = div.querySelector('.cut-check');
+      if (cutCheck) {
+        cutCheck.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleCutMode(i);
+        });
+      }
+
+      const cutListEl = div.querySelector('.cut-list');
+      if (cutListEl) {
+        const words = splitWords(seg.narration);
+        workingCuts[i].forEach((c, k) => {
+          const row = document.createElement('div');
+          row.className = 'cut-row';
+          const armed = armedCutFor && armedCutFor.seg === i && armedCutFor.cutIndex === k;
+          const wordLabel = Number.isInteger(c.atWordIndex) && words[c.atWordIndex]
+            ? '"' + words[c.atWordIndex] + '" 지점'
+            : '(단어를 선택하세요)';
+          row.innerHTML =
+            '<span class="cut-row-label">' + (i + 1) + '컷 ' + (k + 1) + ': ' + escapeForHtml(wordLabel) + '</span>' +
+            '<button class="cut-pick-btn" type="button">' + (armed ? '단어 클릭 대기 중…' : '전환 단어 선택') + '</button>' +
+            (workingCuts[i].length > 1 ? '<button class="cut-remove-btn" type="button">삭제</button>' : '');
+          row.querySelector('.cut-pick-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            armWordPick(i, k);
+          });
+          const removeBtn = row.querySelector('.cut-remove-btn');
+          if (removeBtn) {
+            removeBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              removeCut(i, k);
+            });
+          }
+          cutListEl.appendChild(row);
+        });
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'add-cut-btn';
+        addBtn.textContent = '+ 컷 추가';
+        addBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          addCut(i);
+        });
+        cutListEl.appendChild(addBtn);
+      }
+
       // 번호(행 전체)를 클릭하면 해당 박스를 선택 + 맨 위로 올립니다 — 겹쳐서 클릭하기
       // 어려운 박스도 이 목록을 통해 항상 잡을 수 있게 하는 용도입니다.
       div.addEventListener('click', () => selectSegment(i));
@@ -618,15 +849,29 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
         w: Math.round(working[i].w * 10000) / 10000,
         h: Math.round(working[i].h * 10000) / 10000,
       };
-      if (workingTo[i]) {
-        seg.bboxTo = {
-          x: Math.round(workingTo[i].x * 10000) / 10000,
-          y: Math.round(workingTo[i].y * 10000) / 10000,
-          w: Math.round(workingTo[i].w * 10000) / 10000,
-          h: Math.round(workingTo[i].h * 10000) / 10000,
-        };
-      } else {
+      if (cutMode[i] && workingCuts[i].length > 0) {
+        seg.cuts = workingCuts[i].map((c) => ({
+          bbox: {
+            x: Math.round(c.bbox.x * 10000) / 10000,
+            y: Math.round(c.bbox.y * 10000) / 10000,
+            w: Math.round(c.bbox.w * 10000) / 10000,
+            h: Math.round(c.bbox.h * 10000) / 10000,
+          },
+          atWordIndex: c.atWordIndex,
+        }));
         delete seg.bboxTo;
+      } else {
+        delete seg.cuts;
+        if (workingTo[i]) {
+          seg.bboxTo = {
+            x: Math.round(workingTo[i].x * 10000) / 10000,
+            y: Math.round(workingTo[i].y * 10000) / 10000,
+            w: Math.round(workingTo[i].w * 10000) / 10000,
+            h: Math.round(workingTo[i].h * 10000) / 10000,
+          };
+        } else {
+          delete seg.bboxTo;
+        }
       }
     });
     return out;
@@ -778,6 +1023,7 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
     }
     working = working.map((b) => (isFull(b) ? b : normalizeToLockedRatio(b)));
     workingTo = workingTo.map((b) => (b ? normalizeToLockedRatio(b) : null));
+    workingCuts = workingCuts.map((cuts) => cuts.map((c) => ({ ...c, bbox: normalizeToLockedRatio(c.bbox) })));
     buildBoxes();
     buildSidebar();
   }
@@ -785,7 +1031,9 @@ export function buildEditorHtml({ script, painting, imageFile = 'original.jpg' }
   // 창 크기가 바뀌면(브라우저 리사이즈) stage의 실제 픽셀 크기가 달라지므로, 패닝
   // 안내선의 각도/길이도 다시 계산해야 어긋나지 않습니다.
   window.addEventListener('resize', () => {
-    ORIGINAL.segments.forEach((_, i) => { if (workingTo[i]) updatePanLine(i); });
+    ORIGINAL.segments.forEach((_, i) => {
+      if (workingTo[i] || (cutMode[i] && workingCuts[i].length)) updatePanLines(i);
+    });
   });
 
   if (img.complete) { init(); } else { img.addEventListener('load', init); }

@@ -39,6 +39,11 @@ export async function runBuildFromReviewDir(reviewDir) {
   for (const seg of script.segments) {
     seg.bbox = clampBbox(seg.bbox);
     if (seg.bboxTo) seg.bboxTo = clampBbox(seg.bboxTo);
+    // cuts(컷 모드로 전환된 구간의 장면별 bbox 목록)도 있을 때만, 각 장면의 bbox를
+    // 하나씩 clamp합니다.
+    if (Array.isArray(seg.cuts)) {
+      seg.cuts = seg.cuts.map((c) => ({ ...c, bbox: clampBbox(c.bbox) }));
+    }
   }
 
   console.log(`[build-from-review] "${painting.title}" — ${painting.artistDisplayName} (${script.segments.length}개 세그먼트) 빌드를 시작합니다.`);

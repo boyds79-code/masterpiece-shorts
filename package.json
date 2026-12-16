@@ -9,10 +9,12 @@
     "generate:review": "node scripts/generate-review.mjs",
     "build:review": "node scripts/build-from-review.mjs",
     "review:resume": "node scripts/resume-review.mjs",
+    "build:split-regular": "node scripts/build-split-regular-video.mjs",
     "generate:batch": "node scripts/generate-batch.mjs",
     "get-youtube-token": "node scripts/get-youtube-token.mjs",
     "generate:process": "node scripts/generate-process-video.mjs",
-    "generate:longform": "node scripts/generate-longform-video.mjs"
+    "generate:longform": "node scripts/generate-longform-video.mjs",
+    "exclude:painting": "node scripts/exclude-painting.mjs"
   },
   "dependencies": {
     "googleapis": "^144.0.0",

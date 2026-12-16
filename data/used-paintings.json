@@ -1,1098 +1,967 @@
 [
   {
-    "objectID": 437053,
-    "title": "The Afternoon Meal (La Merienda)",
-    "artistDisplayName": "Luis Meléndez",
-    "usedAt": "2026-09-07T08:56:19.056Z",
-    "videoIdMeaning": "63biA94pMVg"
+    "objectID": "met:459062",
+    "title": "Archangel Gabriel; The Virgin Annunciate",
+    "artistDisplayName": "Gerard David",
+    "usedAt": "2026-10-15T14:55:34.912Z",
+    "videoIdMeaning": "m0xYgL6imko"
   },
   {
-    "objectID": 334816,
-    "title": "Music-Making Angels",
-    "artistDisplayName": "Albrecht Dürer",
-    "usedAt": "2026-09-07T09:55:25.349Z",
-    "videoIdMeaning": "FzLGsGX4rJQ"
-  },
-  {
-    "objectID": 10522,
-    "title": "Daniel Crommelin Verplanck",
-    "artistDisplayName": "John Singleton Copley",
-    "usedAt": "2026-09-07T10:23:52.137Z",
-    "videoIdMeaning": "qzKp9xNHGVk"
-  },
-  {
-    "objectID": 459072,
-    "title": "Margaret of Austria",
-    "artistDisplayName": "Jean Hey (called Master of Moulins)",
-    "usedAt": "2026-09-07T10:40:14.684Z",
-    "videoIdMeaning": "QA3qn2t0X1c"
-  },
-  {
-    "objectID": 435908,
-    "title": "The Trojan Women Setting Fire to Their Fleet",
-    "artistDisplayName": "Claude Lorrain (Claude Gellée)",
-    "usedAt": "2026-09-07T13:15:52.432Z",
-    "videoIdMeaning": "1GiGOlSYHDk"
-  },
-  {
-    "objectID": 839174,
-    "title": "The union of architecture, sculpture, and painting; exemplified by a series of illustrations, with descriptive accounts of the house and galleries of John Soane ... / by John Britton",
-    "artistDisplayName": "John Britton",
-    "usedAt": "2026-09-07T14:13:21.873Z",
-    "videoIdMeaning": "60IJnyq55DE"
-  },
-  {
-    "objectID": 336489,
-    "title": "Queen Esther Approaching the Palace of Ahasuerus",
-    "artistDisplayName": "Claude Lorrain (Claude Gellée)",
-    "usedAt": "2026-09-07T14:16:16.423Z",
-    "videoIdMeaning": "qD1AkINY8M0"
-  },
-  {
-    "objectID": 436892,
-    "title": "Madonna and Child",
-    "artistDisplayName": "Filippino Lippi",
-    "usedAt": "2026-09-07T15:01:44.889Z",
-    "videoIdMeaning": "QupUywAqZxw"
-  },
-  {
-    "objectID": 208816,
-    "title": "Lion (one of a pair)",
-    "artistDisplayName": "Johann Gottlieb Kirchner",
-    "usedAt": "2026-09-07T15:04:49.903Z",
-    "videoIdMeaning": "nofBaB_0KmA"
-  },
-  {
-    "objectID": 435882,
-    "title": "Still Life with Apples and a Pot of Primroses",
-    "artistDisplayName": "Paul Cézanne",
-    "usedAt": "2026-09-09T03:47:25.602Z",
-    "videoIdMeaning": "TMtfph41qfo"
-  },
-  {
-    "objectID": 459211,
-    "title": "Head of a Young Woman",
-    "artistDisplayName": "Albrecht Dürer",
-    "usedAt": "2026-09-09T03:58:45.527Z",
-    "videoIdMeaning": "JigujBauAs0"
-  },
-  {
-    "objectID": 342383,
-    "title": "Loggia of the Ducal Palace, Venice",
-    "artistDisplayName": "John Ruskin",
-    "usedAt": "2026-09-09T04:12:37.429Z",
-    "videoIdMeaning": "0xCfFztlEhE"
-  },
-  {
-    "objectID": 336046,
-    "title": "Saada, the Wife of Abraham Ben-Chimol, and Préciada, One of Their Daughters",
-    "artistDisplayName": "Eugène Delacroix",
-    "usedAt": "2026-09-09T04:21:41.036Z",
-    "videoIdMeaning": "pq4lA1RvgO0"
-  },
-  {
-    "objectID": 255275,
-    "title": "Marble female figure",
-    "artistDisplayName": "Bastis Master",
-    "usedAt": "2026-09-09T04:48:07.401Z",
-    "videoIdMeaning": "sLawxOidiSE"
-  },
-  {
-    "objectID": 437153,
-    "title": "Oedipus and the Sphinx",
-    "artistDisplayName": "Gustave Moreau",
-    "usedAt": "2026-09-09T13:51:39.560Z",
-    "videoIdMeaning": "lzwvBuDznT4"
-  },
-  {
-    "objectID": 455059,
-    "title": "\"The Eavesdropper\", Folio 47r from a Haft Paikar (Seven Portraits) of the Khamsa (Quintet) of Nizami of Ganja",
-    "artistDisplayName": "Maulana Azhar",
-    "usedAt": "2026-09-09T14:00:54.496Z",
-    "videoIdMeaning": "4EHvhbWDFTI"
-  },
-  {
-    "objectID": 438817,
-    "title": "The Dance Class",
-    "artistDisplayName": "Edgar Degas",
-    "usedAt": "2026-09-09T14:10:54.904Z",
-    "videoIdMeaning": "5S_h1LQvbfw"
-  },
-  {
-    "objectID": 337494,
-    "title": "Compositional Sketches for the Virgin Adoring the Christ Child, with and without the Infant St. John the Baptist; Diagram of a Perspectival Projection (recto); Slight Doodles (verso)",
+    "objectID": "wiki:da-vinci-mona-lisa",
+    "title": "Mona Lisa",
     "artistDisplayName": "Leonardo da Vinci",
-    "usedAt": "2026-09-09T14:39:12.330Z",
-    "videoIdMeaning": "ElX1uB7RQsw"
+    "usedAt": "2026-10-15T15:08:56.707Z",
+    "videoIdMeaning": "VDuWqNO2O-Q"
   },
   {
-    "objectID": 39881,
-    "title": "Amitabha and Kshitigarba",
-    "artistDisplayName": "Unidentified artist",
-    "usedAt": "2026-09-10T02:53:56.870Z",
-    "videoIdMeaning": "m_87EqZJ7Ys"
-  },
-  {
-    "objectID": 921065,
-    "title": "Portrait of Nicolás Matías Fernández Méndez",
-    "artistDisplayName": "José Campeche",
-    "usedAt": "2026-09-10T03:10:46.649Z",
-    "videoIdMeaning": "GtU2EWCiEd8"
-  },
-  {
-    "objectID": 437869,
-    "title": "Juan de Pareja (ca. 1608–1670)",
-    "artistDisplayName": "Velázquez (Diego Rodríguez de Silva y Velázquez)",
-    "usedAt": "2026-09-10T03:31:07.536Z",
-    "videoIdMeaning": "rrBZ5tGOpE0"
-  },
-  {
-    "objectID": 337490,
-    "title": "Diana and Actaeon",
-    "artistDisplayName": "Bartholomeus Spranger",
-    "usedAt": "2026-09-10T03:43:55.082Z",
-    "videoIdMeaning": "udu2JCW0uEg"
-  },
-  {
-    "objectID": 440723,
-    "title": "Bashi-Bazouk",
-    "artistDisplayName": "Jean-Léon Gérôme",
-    "usedAt": "2026-09-10T04:03:43.123Z",
-    "videoIdMeaning": "yiYeguCDZ9U"
-  },
-  {
-    "objectID": 310073,
-    "title": "Grere'o (shield)",
-    "artistDisplayName": "Solomon Islands artist",
-    "skippedAt": "2026-09-10T09:18:00.119Z",
-    "skipped": true,
-    "reason": "[낮은 서사/상징 밀도, 인물 수 3] This is not a painting but an Indigenous Australian funeral/memorial pole (likely a hollow log coffin or lorrkkon). While it has 3 stylized figures (one large central figure and two smaller faces at the bottom), the geometric patterns are primarily decorative/cultural design el"
-  },
-  {
-    "objectID": 36451,
-    "title": "Illustrated manuscript of the Lotus Sutra, Volume 2",
-    "artistDisplayName": "Unidentified artist",
-    "usedAt": "2026-09-10T09:25:04.789Z",
-    "videoIdMeaning": "lmPqsD3pqUI"
-  },
-  {
-    "objectID": 591858,
-    "title": "Diaries of Samuel P. Avery",
-    "artistDisplayName": "Samuel Putnam Avery Sr.",
-    "skippedAt": "2026-09-10T09:35:15.536Z",
-    "skipped": true,
-    "reason": "[낮은 서사/상징 밀도, 인물 수 0] This is not a painting at all—it is a handwritten diary or journal entry dated Wednesday, April 12, 1871, describing a journey by steamship from New York. The image contains only cursive text on aged paper with no visual artwork, figures, symbols, or pictorial content to analyz"
-  },
-  {
-    "objectID": 436896,
-    "title": "Portrait of a Woman with a Man at a Casement",
-    "artistDisplayName": "Fra Filippo Lippi",
-    "usedAt": "2026-09-10T09:43:21.779Z",
-    "videoIdMeaning": "p2CEePsJgdY"
-  },
-  {
-    "objectID": 10997,
-    "title": "Still Life—Violin and Music",
-    "artistDisplayName": "William Michael Harnett",
-    "usedAt": "2026-09-10T14:43:54.078Z",
-    "videoIdProcess": "YFJ-ks0vDqg"
-  },
-  {
-    "objectID": 337491,
-    "title": "Cottage among Trees",
-    "artistDisplayName": "Rembrandt (Rembrandt van Rijn)",
-    "usedAt": "2026-09-10T14:50:15.432Z",
-    "videoIdProcess": "UWZ2IQgu_xM"
-  },
-  {
-    "objectID": 744940,
-    "title": "Royal processions, ceremonies and entertainments",
-    "artistDisplayName": "Court of King Mindon or Thibaw, or associated workshops",
-    "usedAt": "2026-09-10T15:37:26.732Z",
-    "videoIdProcess": "wQd69Ks2jt0"
-  },
-  {
-    "objectID": 337497,
-    "title": "Studies for the Libyan Sibyl (recto); Studies for the Libyan Sibyl and a small Sketch for a Seated Figure (verso)",
-    "artistDisplayName": "Michelangelo Buonarroti",
-    "usedAt": "2026-09-10T16:10:21.400Z",
-    "videoIdProcess": "NouXZYqW5FY"
-  },
-  {
-    "objectID": 435888,
-    "title": "Soap Bubbles",
-    "artistDisplayName": "Jean Siméon Chardin",
-    "usedAt": "2026-09-10T16:27:57.256Z",
-    "videoIdProcess": "OzRG-X1gr8c"
-  },
-  {
-    "objectID": 229770,
-    "title": "Hunting and fishing scenes",
-    "artistDisplayName": "Robert Jones",
-    "usedAt": "2026-09-10T19:06:24.866Z",
-    "videoIdProcess": "n_Uuf8Ji2Sk"
-  },
-  {
-    "objectID": 437609,
-    "title": "The Holy Family with the Young Saint John the Baptist",
-    "artistDisplayName": "Andrea del Sarto (Andrea d'Agnolo)",
-    "usedAt": "2026-09-10T19:32:31.698Z",
-    "videoIdMeaning": "RdjotxdaK0M",
-    "videoIdProcess": "2NU0h7rQ5Js"
-  },
-  {
-    "objectID": 309861,
-    "title": "Xantil (deity censer)",
-    "artistDisplayName": "Eastern Nahua artist(s)",
-    "usedAt": "2026-09-11T06:18:59.895Z",
-    "videoIdProcess": "AbeTr1IpnMU"
-  },
-  {
-    "objectID": 485518,
-    "title": "Antigraceful",
-    "artistDisplayName": "Umberto Boccioni",
-    "usedAt": "2026-09-11T09:04:12.809Z",
-    "videoIdProcess": "FWtgV-SxZ4U"
-  },
-  {
-    "objectID": 438112,
-    "title": "Queen Henrietta Maria",
-    "artistDisplayName": "Anthony van Dyck",
-    "usedAt": "2026-09-11T09:33:25.560Z",
-    "videoIdProcess": "LOJf6M-r1v8"
-  },
-  {
-    "objectID": 503517,
-    "title": "ex \"Kurtz\" Violin",
-    "artistDisplayName": "Andrea Amati",
-    "usedAt": "2026-09-11T10:02:22.754Z",
-    "videoIdProcess": "V8rpfnuT9-o"
-  },
-  {
-    "objectID": 45636,
-    "title": "Woods and Valleys of Mount Yu",
-    "artistDisplayName": "Ni Zan",
-    "usedAt": "2026-09-11T10:29:31.662Z",
-    "videoIdProcess": "r0HovGwqv6E"
-  },
-  {
-    "objectID": 189164,
-    "title": "Bedroom from the Sagredo Palace",
-    "artistDisplayName": "Abbondio Stazio",
-    "usedAt": "2026-09-11T13:12:57.595Z",
-    "videoIdProcess": "K8wMt2cL5wo"
-  },
-  {
-    "objectID": 437658,
-    "title": "Study for \"A Sunday on La Grande Jatte\"",
-    "artistDisplayName": "Georges Seurat",
-    "usedAt": "2026-09-12T13:33:24.863Z",
-    "videoIdProcess": "1Q1AuxyxXEU"
-  },
-  {
-    "objectID": 438417,
-    "title": "Two Men Contemplating the Moon",
-    "artistDisplayName": "Caspar David Friedrich",
-    "usedAt": "2026-09-12T13:51:30.622Z",
-    "videoIdProcess": "WHjrdFt8Owg"
-  },
-  {
-    "objectID": 74448,
-    "title": "Gathering of government officials",
-    "artistDisplayName": "Unidentified artist",
-    "usedAt": "2026-09-12T15:39:39.706Z",
-    "videoIdProcess": "xOTrYKE4kDk"
-  },
-  {
-    "objectID": 437283,
-    "title": "A Hunting Scene",
-    "artistDisplayName": "Piero di Cosimo (Piero di Lorenzo di Piero d'Antonio)",
-    "usedAt": "2026-09-12T15:54:40.141Z",
-    "videoIdProcess": "h7WZFRq1xv4"
-  },
-  {
-    "objectID": 459087,
-    "title": "Christ Carrying the Cross",
-    "artistDisplayName": "El Greco (Domenikos Theotokopoulos)",
-    "usedAt": "2026-09-12T16:34:03.573Z",
-    "videoIdProcess": "V05O_oo-hwQ"
-  },
-  {
-    "objectID": 438815,
-    "title": "Madame Georges Charpentier (Marguerite-Louise Lemonnier, 1848–1904) and Her Children, Georgette-Berthe (1872–1945) and Paul-Emile-Charles (1875–1895)",
-    "artistDisplayName": "Auguste Renoir",
-    "usedAt": "2026-09-12T19:18:30.289Z",
-    "videoIdProcess": "Dx_VKwNXjhg"
-  },
-  {
-    "objectID": 437430,
-    "title": "By the Seashore",
-    "artistDisplayName": "Auguste Renoir",
-    "usedAt": "2026-09-13T05:27:42.358Z",
-    "videoIdProcess": "wcQnihpxK8E"
-  },
-  {
-    "objectID": 435728,
-    "title": "The Last Communion of Saint Jerome",
-    "artistDisplayName": "Botticelli (Alessandro di Mariano Filipepi)",
-    "usedAt": "2026-09-13T05:49:03.135Z",
-    "videoIdProcess": "O5Rt1VoSBBY"
-  },
-  {
-    "objectID": 764091,
-    "title": "Our Lady of Valvanera",
-    "artistDisplayName": "Unknown",
-    "usedAt": "2026-09-13T06:04:07.531Z",
-    "videoIdProcess": "cM854T9YCHM"
-  },
-  {
-    "objectID": 470304,
-    "title": "Annunciation Triptych (Merode Altarpiece)",
-    "artistDisplayName": "Robert Campin",
-    "usedAt": "2026-09-13T10:17:40.172Z",
-    "videoIdProcess": "7REstNBGyxc"
-  },
-  {
-    "objectID": 16584,
-    "title": "George Washington",
-    "artistDisplayName": "Gilbert Stuart",
-    "usedAt": "2026-09-13T13:56:21.047Z",
-    "videoIdProcess": "m_TY2DQG9nU"
-  },
-  {
-    "objectID": 435868,
-    "title": "The Card Players",
-    "artistDisplayName": "Paul Cézanne",
-    "usedAt": "2026-09-13T17:04:38.476Z",
-    "videoIdProcess": "p8Md7WyQRk0"
-  },
-  {
-    "objectID": 436947,
-    "title": "Boating",
-    "artistDisplayName": "Edouard Manet",
-    "usedAt": "2026-09-13T21:32:35.513Z",
-    "videoIdMeaning": "JfXVoIJ1jHs"
-  },
-  {
-    "objectID": 40081,
-    "title": "Wang Xizhi watching geese",
-    "artistDisplayName": "Qian Xuan",
-    "usedAt": "2026-09-14T06:12:52.320Z",
-    "videoIdProcess": "6s3NfUrt8Dc"
-  },
-  {
-    "objectID": 436964,
-    "title": "Young Lady in 1866",
-    "artistDisplayName": "Edouard Manet",
-    "usedAt": "2026-09-14T08:36:53.581Z",
-    "videoIdMeaning": "KheDlmOR4Lk"
-  },
-  {
-    "objectID": 437891,
-    "title": "Mars and Venus United by Love",
-    "artistDisplayName": "Paolo Veronese (Paolo Caliari)",
-    "usedAt": "2026-09-14T08:51:03.197Z",
-    "videoIdProcess": "pxZvtTJG5S4"
-  },
-  {
-    "objectID": 910543,
-    "title": "Woman at her dressing table",
-    "artistDisplayName": "Leng Mei",
-    "usedAt": "2026-09-15T13:28:30.926Z",
-    "videoIdProcess": "w7PBZpCYmAU"
-  },
-  {
-    "objectID": 437344,
-    "title": "The Shepherd's Song",
-    "artistDisplayName": "Pierre Puvis de Chavannes",
-    "usedAt": "2026-09-15T13:42:38.510Z",
-    "videoIdMeaning": "qBxqtwt49xg"
-  },
-  {
-    "objectID": 49156,
-    "title": "The Kangxi Emperor's Southern Inspection Tour, Scroll Three: Ji'nan to Mount Tai",
-    "artistDisplayName": "Wang Hui",
-    "usedAt": "2026-09-15T17:46:39.475Z",
-    "videoIdProcess": "So1GUN2MbHk"
-  },
-  {
-    "objectID": 78193,
-    "title": "Mandala of Raktayamari",
-    "artistDisplayName": "Mikyo Dorje",
-    "skippedAt": "2026-09-15T22:07:22.627Z",
-    "skipped": true,
-    "reason": "Claude가 segments를 비워서 반환했습니다."
-  },
-  {
-    "objectID": 435641,
-    "title": "Madonna and Child",
-    "artistDisplayName": "Giovanni Bellini",
-    "usedAt": "2026-09-15T19:55:35.422Z",
-    "videoIdMeaning": "MGtvSvPKoQQ"
-  },
-  {
-    "objectID": 701989,
-    "title": "Emma Van Name",
-    "artistDisplayName": "Joshua Johnson",
-    "usedAt": "2026-09-16T06:02:16.536Z",
-    "videoIdProcess": "UL39eJufr3Q"
-  },
-  {
-    "objectID": 459136,
-    "title": "Madonna and Child",
-    "artistDisplayName": "Simone Martini",
-    "usedAt": "2026-09-16T09:11:34.407Z",
-    "videoIdMeaning": "JboBZZDMlMY"
-  },
-  {
-    "objectID": 860960,
-    "title": "Hawk at Sunrise",
-    "artistDisplayName": "Jeong Hong-Rae 정홍래 鄭弘來",
-    "usedAt": "2026-09-16T13:17:58.771Z",
-    "videoIdMeaning": "aCuibj3-q_U"
-  },
-  {
-    "objectID": 437826,
-    "title": "Venus and Adonis",
-    "artistDisplayName": "Titian (Tiziano Vecellio)",
-    "usedAt": "2026-09-16T13:35:32.858Z",
-    "videoIdMeaning": "PwrK0iOerzE"
-  },
-  {
-    "objectID": 435600,
-    "title": "Saint John on Patmos",
-    "artistDisplayName": "Hans Baldung (called Hans Baldung Grien)",
-    "usedAt": "2026-09-16T13:41:22.503Z",
-    "videoIdMeaning": "dqHUCZaWS5Y"
-  },
-  {
-    "objectID": 37962,
-    "title": "The Gopis Plead with Krishna to Return Their Clothing: Folio from \"Isarda\" Bhagavata Purana",
-    "artistDisplayName": "Master of the \"Isarda\" Bhagavata Purana",
-    "usedAt": "2026-09-16T13:49:30.847Z",
-    "videoIdMeaning": "BpC0i_nHtYU"
-  },
-  {
-    "objectID": 437675,
-    "title": "Saint Andrew",
-    "artistDisplayName": "Simone Martini",
-    "usedAt": "2026-09-16T17:44:46.317Z",
-    "videoIdProcess": "-UeeRokDOYU"
-  },
-  {
-    "objectID": 437487,
-    "title": "Francesco d'Este (born ca. 1429, died after 1486)",
-    "artistDisplayName": "Rogier van der Weyden",
-    "usedAt": "2026-09-17T06:08:06.817Z",
-    "videoIdProcess": "GH_Z0_7MpaM"
-  },
-  {
-    "objectID": 437490,
-    "title": "The Annunciation",
-    "artistDisplayName": "Hans Memling",
-    "usedAt": "2026-09-17T11:39:50.542Z",
-    "videoIdMeaning": "BokNUDSc7Qo"
-  },
-  {
-    "objectID": 61429,
-    "title": "Maharana Sarup Singh Inspects a Prize Stallion",
-    "artistDisplayName": "Tara",
-    "usedAt": "2026-09-17T11:47:59.083Z",
-    "videoIdMeaning": "TvluHfZMS5k"
-  },
-  {
-    "objectID": 39889,
-    "title": "Portrait of the Great Master Seosan",
-    "artistDisplayName": "Unidentified artist",
-    "usedAt": "2026-09-17T13:04:57.177Z",
-    "videoIdMeaning": "-3UQYInLEkE"
-  },
-  {
-    "objectID": 438814,
-    "title": "The Abduction of Rebecca",
-    "artistDisplayName": "Eugène Delacroix",
-    "usedAt": "2026-09-17T13:14:46.543Z",
-    "videoIdMeaning": "KzBEK3DE-7o"
-  },
-  {
-    "objectID": 78197,
-    "title": "Mandala of the Sun God Surya",
-    "artistDisplayName": "Kitaharasa",
-    "usedAt": "2026-09-17T17:44:51.831Z",
-    "videoIdProcess": "DmYvLzW9qIs"
-  },
-  {
-    "objectID": 436603,
-    "title": "Samson Captured by the Philistines",
-    "artistDisplayName": "Guercino (Giovanni Francesco Barbieri)",
-    "usedAt": "2026-09-18T01:47:53.708Z",
-    "videoIdMeaning": "ydmWs5uHlrQ"
-  },
-  {
-    "objectID": 437056,
-    "title": "Tommaso di Folco Portinari (1428–1501); Maria Portinari (Maria Maddalena Baroncelli, born 1456)",
-    "artistDisplayName": "Hans Memling",
-    "usedAt": "2026-09-18T01:57:25.326Z",
-    "videoIdMeaning": "m_G1dsonyIs"
-  },
-  {
-    "objectID": 436121,
-    "title": "A Woman Seated beside a Vase of Flowers (Madame Paul Valpinçon?)",
-    "artistDisplayName": "Edgar Degas",
-    "usedAt": "2026-09-18T02:45:44.375Z",
-    "videoIdMeaning": "ShK7OUZdmzM"
-  },
-  {
-    "objectID": 438821,
-    "title": "Ia Orana Maria (Hail Mary)",
-    "artistDisplayName": "Paul Gauguin",
-    "usedAt": "2026-09-18T03:31:44.708Z",
-    "videoIdMeaning": "fXCCdf6TC8E"
-  },
-  {
-    "objectID": 436819,
-    "title": "Mäda Primavesi (1903–2000)",
+    "objectID": "wiki:klimt-the-kiss",
+    "title": "The Kiss",
     "artistDisplayName": "Gustav Klimt",
-    "usedAt": "2026-09-18T05:15:44.777Z",
-    "videoIdMeaning": "K0S8eHYE24s"
+    "usedAt": "2026-10-15T15:49:48.219Z",
+    "videoIdMeaning": "GZ-DyfClApo"
   },
   {
-    "objectID": 437455,
-    "title": "The Holy Family with Saints Anne and Catherine of Alexandria",
-    "artistDisplayName": "Jusepe de Ribera (called Lo Spagnoletto)",
-    "usedAt": "2026-09-18T05:26:53.475Z",
-    "videoIdMeaning": "f8AVNf7p4Gs"
+    "objectID": "wiki:munch-the-scream",
+    "title": "The Scream",
+    "artistDisplayName": "Edvard Munch",
+    "usedAt": "2026-10-16T04:35:59.099Z",
+    "videoIdMeaning": "IYVoadp8T2A"
   },
   {
-    "objectID": 436966,
-    "title": "The Adoration of the Shepherds",
-    "artistDisplayName": "Andrea Mantegna",
-    "usedAt": "2026-09-18T05:37:32.373Z",
-    "videoIdMeaning": "6a9UxVuo0v0"
-  },
-  {
-    "objectID": 36029,
-    "title": "Water-moon Avalokiteshvara",
-    "artistDisplayName": "Unidentified artist",
-    "usedAt": "2026-09-18T17:10:42.283Z",
-    "videoIdProcess": "k_ujgle0-OU"
-  },
-  {
-    "objectID": 435809,
-    "title": "The Harvesters",
-    "artistDisplayName": "Pieter Bruegel the Elder",
-    "usedAt": "2026-09-19T03:24:55.577Z",
-    "videoIdMeaning": "9UeFR4TuUuY"
-  },
-  {
-    "objectID": 437175,
-    "title": "Virgin and Child",
-    "artistDisplayName": "Bartolomé Estebán Murillo",
-    "usedAt": "2026-09-19T03:35:11.854Z",
-    "videoIdMeaning": "nCnbamE2YyY"
-  },
-  {
-    "objectID": 436658,
-    "title": "Hermann von Wedigh III (died 1560)",
-    "artistDisplayName": "Hans Holbein the Younger",
-    "usedAt": "2026-09-19T03:51:41.343Z",
-    "videoIdMeaning": "eVFep_rsuD4"
-  },
-  {
-    "objectID": 437879,
-    "title": "Study of a Young Woman",
+    "objectID": "wiki:vermeer-girl-with-a-pearl-earring",
+    "title": "Girl with a Pearl Earring",
     "artistDisplayName": "Johannes Vermeer",
-    "skippedAt": "2026-09-19T04:25:31.387Z",
-    "skipped": true,
-    "reason": "[낮은 서사/상징 밀도, 인물 수 1] This is a classic single-sitter portrait bust showing just a young woman's head and shoulders against a plain dark background. While it appears to be a high-quality Vermeer-style portrait with beautiful technique (the characteristic blue garment, pearl earring, subtle lighting)"
+    "usedAt": "2026-10-17T00:11:58.783Z",
+    "videoIdMeaning": "Jl9cKgIObf4"
   },
   {
-    "objectID": 437329,
-    "title": "The Abduction of the Sabine Women",
-    "artistDisplayName": "Nicolas Poussin",
-    "usedAt": "2026-09-19T04:37:58.726Z",
-    "videoIdMeaning": "wkeQAxov-SU"
+    "objectID": "wiki:botticelli-the-birth-of-venus",
+    "title": "The Birth of Venus",
+    "artistDisplayName": "Sandro Botticelli",
+    "usedAt": "2026-10-18T03:56:49.886Z",
+    "videoIdMeaning": "92bFnF_zQww"
   },
   {
-    "objectID": 437329,
-    "title": "The Abduction of the Sabine Women",
-    "artistDisplayName": "Nicolas Poussin",
-    "usedAt": "2026-09-19T05:51:19.471Z",
-    "videoIdProcess": "j1YUtURjN2Y"
+    "objectID": "wiki:rembrandt-the-night-watch",
+    "title": "The Night Watch",
+    "artistDisplayName": "Rembrandt van Rijn",
+    "reservedAt": "2026-10-18T23:51:48.659Z",
+    "reservedForReview": true
   },
   {
-    "objectID": 436095,
-    "title": "The Third-Class Carriage",
-    "artistDisplayName": "Honoré Daumier",
-    "usedAt": "2026-09-19T10:14:15.817Z",
-    "videoIdMeaning": "ZUjWXJwnCWI"
+    "objectID": "wiki:david-napoleon-crossing-the-alps",
+    "title": "Napoleon Crossing the Alps",
+    "artistDisplayName": "Jacques-Louis David",
+    "reservedAt": "2026-10-18T23:53:26.492Z",
+    "reservedForReview": true
   },
   {
-    "objectID": 435826,
-    "title": "The Love Song",
-    "artistDisplayName": "Sir Edward Burne-Jones",
-    "usedAt": "2026-09-19T13:45:09.012Z",
-    "videoIdMeaning": "G3Hs8oZMVh4"
+    "objectID": "wiki:velazquez-las-meninas",
+    "title": "Las Meninas",
+    "artistDisplayName": "Diego Velázquez",
+    "usedAt": "2026-10-19T00:13:01.812Z",
+    "videoIdMeaning": "4COOWns13LY"
   },
   {
-    "objectID": 438822,
-    "title": "The Repast of the Lion",
-    "artistDisplayName": "Henri Rousseau (le Douanier)",
-    "usedAt": "2026-09-19T16:30:41.596Z",
-    "videoIdProcess": "FJV9GbB35L4"
+    "objectID": "wiki:hayez-the-kiss",
+    "title": "The Kiss",
+    "artistDisplayName": "Francesco Hayez",
+    "reservedAt": "2026-10-19T23:48:49.866Z",
+    "reservedForReview": true
   },
   {
-    "objectID": 438818,
-    "title": "Joseph-Antoine Moltedo (born 1775)",
-    "artistDisplayName": "Jean Auguste Dominique Ingres",
-    "usedAt": "2026-09-20T06:09:02.277Z",
-    "videoIdProcess": "qGFP3R-3WsA"
+    "objectID": "wiki:van-eyck-arnolfini-portrait",
+    "title": "The Arnolfini Portrait",
+    "artistDisplayName": "Jan van Eyck",
+    "reservedAt": "2026-10-19T23:50:44.310Z",
+    "reservedForReview": true
   },
   {
-    "objectID": 436516,
-    "title": "The Triumph of Fame; (reverse) Impresa of the Medici Family and Arms of the Medici and Tornabuoni Families",
-    "artistDisplayName": "Giovanni di ser Giovanni Guidi (called Scheggia)",
-    "usedAt": "2026-09-20T13:54:27.179Z",
-    "videoIdMeaning": "ahjce_JqgQk"
+    "objectID": "wiki:delacroix-liberty-leading-the-people",
+    "title": "Liberty Leading the People",
+    "artistDisplayName": "Eugène Delacroix",
+    "reservedAt": "2026-10-20T00:04:37.281Z",
+    "reservedForReview": true
   },
   {
-    "objectID": 437769,
-    "title": "Clothing the Naked",
-    "artistDisplayName": "Michiel Sweerts",
-    "usedAt": "2026-09-20T14:45:45.803Z",
-    "videoIdMeaning": "gOBwncKoAE4"
+    "objectID": "wiki:gericault-the-raft-of-the-medusa",
+    "title": "The Raft of the Medusa",
+    "artistDisplayName": "Théodore Géricault",
+    "reservedAt": "2026-10-20T13:32:22.002Z",
+    "reservedForReview": true
   },
   {
-    "objectID": 39888,
-    "title": "Wild geese descending to sandbar",
-    "artistDisplayName": "Unidentified artist",
-    "usedAt": "2026-09-20T16:54:19.807Z",
-    "videoIdProcess": "_KyoQBq7GnE"
+    "objectID": "wiki:manet-olympia",
+    "title": "Olympia",
+    "artistDisplayName": "Édouard Manet",
+    "reservedAt": "2026-10-20T14:27:42.578Z",
+    "reservedForReview": true
   },
   {
-    "objectID": 441769,
-    "title": "Virgil's Tomb by Moonlight, with Silius Italicus Declaiming",
-    "artistDisplayName": "Joseph Wright (Wright of Derby)",
-    "skippedAt": "2026-09-20T20:00:33.828Z",
-    "skipped": true,
-    "reason": "[낮은 서사/상징 밀도, 인물 수 1] This is a romantic landscape painting featuring ancient ruins with dramatic lighting. While atmospheric and beautifully composed, it lacks the density of discoverable symbolic content needed for the format. There is only one small, barely visible human figure seated in the illu"
+    "objectID": "wiki:delaroche-execution-of-lady-jane-grey",
+    "title": "The Execution of Lady Jane Grey",
+    "artistDisplayName": "Paul Delaroche",
+    "reservedAt": "2026-10-20T23:48:23.648Z",
+    "reservedForReview": true
   },
   {
-    "objectID": 435621,
-    "title": "Joan of Arc",
-    "artistDisplayName": "Jules Bastien-Lepage",
-    "usedAt": "2026-09-20T20:23:17.994Z",
-    "videoIdMeaning": "Yeo157iNnMI"
+    "objectID": "wiki:caravaggio-the-calling-of-saint-matthew",
+    "title": "The Calling of Saint Matthew",
+    "artistDisplayName": "Caravaggio",
+    "reservedAt": "2026-10-21T11:04:01.377Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-10-21T11:04:35.387Z",
+    "excludedByUser": true
   },
   {
-    "objectID": 437654,
-    "title": "Circus Sideshow (Parade de cirque)",
-    "artistDisplayName": "Georges Seurat",
-    "usedAt": "2026-09-21T06:16:44.896Z",
-    "videoIdProcess": "eV6xM8tOmcM"
-  },
-  {
-    "objectID": 436545,
-    "title": "Manuel Osorio Manrique de Zuñiga (1784–1792)",
-    "artistDisplayName": "Goya (Francisco de Goya y Lucientes)",
-    "usedAt": "2026-09-21T14:24:42.953Z",
-    "videoIdMeaning": "pyGwbXvqcVo"
-  },
-  {
-    "objectID": 437971,
-    "title": "The Young Virgin",
-    "artistDisplayName": "Francisco de Zurbarán",
-    "usedAt": "2026-09-21T14:38:03.192Z",
-    "videoIdMeaning": "Zyl9jKIFLDk"
-  },
-  {
-    "objectID": 39901,
-    "title": "Night-Shining White",
-    "artistDisplayName": "Han Gan",
-    "skippedAt": "2026-09-21T14:41:36.114Z",
-    "skipped": true,
-    "reason": "[낮은 서사/상징 밀도, 인물 수 1] This is a classical Chinese painting depicting a single camel with minimal background elements. While the painting features numerous collector's seals (red stamps) and calligraphic inscriptions, these are later additions by collectors/owners rather than original compositional e"
-  },
-  {
-    "objectID": 634108,
-    "title": "The Dream of the Shepherd (Der Traum des Hirten)",
-    "artistDisplayName": "Ferdinand Hodler",
-    "usedAt": "2026-09-21T18:44:52.693Z",
-    "videoIdProcess": "0tQy5rrHHlI"
-  },
-  {
-    "objectID": 437532,
-    "title": "Rubens, Helena Fourment (1614–1673), and Their Son Frans (1633–1678)",
-    "artistDisplayName": "Peter Paul Rubens",
-    "usedAt": "2026-09-22T15:12:31.050Z",
-    "videoIdMeaning": "bkSwAsxC6Bs"
-  },
-  {
-    "objectID": 436840,
-    "title": "Self-Portrait with Two Pupils, Marie Gabrielle Capet (1761–1818) and Marie Marguerite Carraux de Rosemond (1765–1788)",
-    "artistDisplayName": "Adélaïde Labille-Guiard",
-    "usedAt": "2026-09-22T15:31:24.723Z",
-    "videoIdMeaning": "m7tjwUIxIKQ"
-  },
-  {
-    "objectID": 435817,
-    "title": "The Crucifixion with the Virgin and Saint John",
-    "artistDisplayName": "Hendrick ter Brugghen",
-    "usedAt": "2026-09-22T15:47:54.061Z",
-    "videoIdMeaning": "tt0a1OWGTHw"
-  },
-  {
-    "objectID": 437394,
-    "title": "Aristotle with a Bust of Homer",
+    "objectID": "met:459082",
+    "title": "Portrait of Gerard de Lairesse",
     "artistDisplayName": "Rembrandt (Rembrandt van Rijn)",
-    "usedAt": "2026-09-22T17:43:49.009Z",
-    "videoIdProcess": "duXmgX9Rn3k"
+    "reservedAt": "2026-10-21T11:06:00.731Z",
+    "reservedForReview": true
   },
   {
-    "objectID": 827660,
-    "title": "A Bouquet of Flowers",
-    "artistDisplayName": "Clara Peeters",
-    "usedAt": "2026-09-23T01:11:49.991Z",
-    "videoIdMeaning": "hGLMlmQ3YVA"
-  },
-  {
-    "objectID": 439933,
-    "title": "Lute Player",
-    "artistDisplayName": "Valentin de Boulogne",
-    "usedAt": "2026-09-23T01:30:29.543Z",
-    "videoIdMeaning": "dvJAQ_jrNiU"
-  },
-  {
-    "objectID": 438816,
-    "title": "The Forest in Winter at Sunset",
-    "artistDisplayName": "Théodore Rousseau",
-    "skippedAt": "2026-09-23T12:49:57.412Z",
+    "objectID": "met:437097",
+    "title": "Haystacks: Autumn",
+    "artistDisplayName": "Jean-François Millet",
+    "skippedAt": "2026-10-22T04:16:34.340Z",
     "skipped": true,
-    "reason": "[낮은 서사/상징 밀도, 인물 수 0] This is a dark, atmospheric landscape painting of a forest scene with bare or autumn trees. While moody and evocative, it contains no visible human or animal figures, no narrative action, and no discernible symbolic objects to decode. It's essentially a pure landscape - trees, "
-  },
-  {
-    "objectID": 436106,
-    "title": "Antoine Laurent Lavoisier (1743–1794) and Marie Anne Lavoisier (Marie Anne Pierrette Paulze, 1758–1836)",
-    "artistDisplayName": "Jacques Louis David",
-    "usedAt": "2026-09-23T13:56:17.239Z",
-    "videoIdMeaning": "iK-yMhjo5_M"
-  },
-  {
-    "objectID": 437654,
-    "title": "Circus Sideshow (Parade de cirque)",
-    "artistDisplayName": "Georges Seurat",
-    "usedAt": "2026-09-23T15:42:56.428Z",
-    "videoIdMeaning": "jU1OIPv3Nuk"
-  },
-  {
-    "objectID": 436573,
-    "title": "Cardinal Fernando Niño de Guevara (1541–1609)",
-    "artistDisplayName": "El Greco (Domenikos Theotokopoulos)",
-    "usedAt": "2026-09-23T16:11:58.241Z",
-    "videoIdMeaning": "_Nk-eMEdzyg"
-  },
-  {
-    "objectID": 435839,
-    "title": "Piazza San Marco",
-    "artistDisplayName": "Canaletto (Giovanni Antonio Canal)",
-    "usedAt": "2026-09-24T06:34:03.558Z",
-    "videoIdMeaning": "s_OK_rwOmBE"
-  },
-  {
-    "objectID": 437447,
-    "title": "Captain George K. H. Coussmaker (1759–1801)",
-    "artistDisplayName": "Sir Joshua Reynolds",
-    "usedAt": "2026-09-24T10:24:01.281Z",
-    "videoIdMeaning": "niSM4efw9y8"
-  },
-  {
-    "objectID": 435802,
-    "title": "Portrait of a Young Man",
-    "artistDisplayName": "Bronzino (Agnolo di Cosimo di Mariano)",
-    "usedAt": "2026-09-24T10:43:11.393Z",
-    "videoIdMeaning": "uChlgNySoMU"
-  },
-  {
-    "objectID": 437881,
-    "title": "Young Woman with a Water Pitcher",
-    "artistDisplayName": "Johannes Vermeer",
-    "usedAt": "2026-09-24T15:10:26.544Z",
-    "videoIdMeaning": "r424BuhDlTo"
-  },
-  {
-    "objectID": 440393,
-    "title": "The Baptism of Christ",
-    "artistDisplayName": "Jacopo Bassano (Jacopo da Ponte)",
-    "usedAt": "2026-09-24T15:45:17.266Z",
-    "videoIdMeaning": "vA-QzSssTDk"
-  },
-  {
-    "objectID": 437299,
-    "title": "Jalais Hill, Pontoise",
-    "artistDisplayName": "Camille Pissarro",
-    "skippedAt": "2026-09-24T16:10:43.019Z",
-    "skipped": true,
-    "reason": "[낮은 서사/상징 밀도, 인물 수 1] This is a landscape painting showing a rural French countryside scene with rolling hills, fields, trees, and buildings in the distance. While it contains one small figure (a woman walking along a path in the lower right), the painting is primarily a landscape composition. Thoug"
-  },
-  {
-    "objectID": 436323,
-    "title": "Marie Emilie Coignet de Courson (1716–1806) with a Dog",
-    "artistDisplayName": "Jean Honoré Fragonard",
-    "usedAt": "2026-09-24T16:25:09.281Z",
-    "videoIdMeaning": "hzyN8LwQ6Co"
-  },
-  {
-    "objectID": 437423,
-    "title": "The Immaculate Conception",
-    "artistDisplayName": "Guido Reni",
-    "usedAt": "2026-09-24T23:49:44.968Z",
-    "videoIdMeaning": "WdUTvtsWf-c"
-  },
-  {
-    "objectID": 436535,
-    "title": "Wheat Field with Cypresses",
-    "artistDisplayName": "Vincent van Gogh",
-    "usedAt": "2026-09-25T00:05:45.166Z",
-    "videoIdMeaning": "yJ7NPl5z5Mo"
-  },
-  {
-    "objectID": 435851,
-    "title": "The Meditation on the Passion",
-    "artistDisplayName": "Vittore Carpaccio",
-    "usedAt": "2026-09-29T06:54:54.865Z",
-    "videoIdProcess": "TGR8EAL0eeI"
-  },
-  {
-    "objectID": 435702,
-    "title": "The Horse Fair",
-    "artistDisplayName": "Rosa Bonheur",
-    "usedAt": "2026-09-29T18:42:43.810Z",
-    "videoIdProcess": "ECA2Sw9G64I"
-  },
-  {
-    "objectID": 435984,
-    "title": "Sibylle",
-    "artistDisplayName": "Camille Corot",
-    "usedAt": "2026-09-30T06:42:56.530Z",
-    "videoIdProcess": "hsZYEKopi1s"
-  },
-  {
-    "objectID": 436792,
-    "title": "The Crucifixion with Saints and a Donor",
-    "artistDisplayName": "Joos van Cleve",
-    "usedAt": "2026-09-30T18:30:04.470Z",
-    "videoIdProcess": "IBzPRAMZv1w"
-  },
-  {
-    "objectID": 436105,
-    "title": "The Death of Socrates",
-    "artistDisplayName": "Jacques Louis David",
-    "usedAt": "2026-10-01T07:15:50.877Z",
-    "videoIdProcess": "XyLX9HpHfxg"
-  },
-  {
-    "objectID": "met:436622",
-    "title": "Merrymakers at Shrovetide",
-    "artistDisplayName": "Frans Hals",
-    "usedAt": "2026-09-26T12:00:00.000Z",
-    "videoIdMeaning": "iX4-AIBlti4"
-  },
-  {
-    "objectID": "met:436440",
-    "title": "Cottage Children (The Wood Gatherers)",
-    "artistDisplayName": "Thomas Gainsborough",
-    "skippedAt": "2026-10-01T12:01:58.944Z",
-    "skipped": true,
-    "reason": "Claude가 후보 디테일을 제대로 반환하지 않았습니다: candidates가 배열이 아님 (stop_reason: tool_use, 받은 키: candidates)"
-  },
-  {
-    "objectID": 436528,
-    "title": "Irises",
-    "artistDisplayName": "Vincent van Gogh",
-    "reservedAt": "2026-09-18T01:50:14.856Z",
-    "reservedForReview": true
-  },
-  {
-    "objectID": 436504,
-    "title": "The Adoration of the Magi",
-    "artistDisplayName": "Giotto di Bondone",
-    "reservedAt": "2026-09-20T20:01:33.789Z",
-    "reservedForReview": true
-  },
-  {
-    "objectID": 437790,
-    "title": "Allegory of the Planets and Continents",
-    "artistDisplayName": "Giovanni Battista Tiepolo",
-    "reservedAt": "2026-09-21T14:42:46.168Z",
-    "reservedForReview": true
-  },
-  {
-    "objectID": 39668,
-    "title": "Old Trees, Level Distance",
-    "artistDisplayName": "Guo Xi",
-    "reservedAt": "2026-09-23T01:33:42.305Z",
-    "reservedForReview": true
-  },
-  {
-    "objectID": 436579,
-    "title": "Broken Eggs",
-    "artistDisplayName": "Jean-Baptiste Greuze",
-    "reservedAt": "2026-09-23T01:37:17.810Z",
-    "reservedForReview": true
-  },
-  {
-    "objectID": 435876,
-    "title": "Madame Cézanne (Hortense Fiquet, 1850–1922) in a Red Dress",
-    "artistDisplayName": "Paul Cézanne",
-    "reservedAt": "2026-09-23T02:56:07.384Z",
-    "reservedForReview": true
-  },
-  {
-    "objectID": 40055,
-    "title": "Emperor Xuanzong's flight to Shu",
-    "artistDisplayName": "Unidentified artist",
-    "reservedAt": "2026-09-23T03:00:59.565Z",
-    "reservedForReview": true
-  },
-  {
-    "objectID": 40447,
-    "title": "Grapevine and Squirrels",
-    "artistDisplayName": "Unidentified artist",
-    "reservedAt": "2026-09-23T03:07:08.676Z",
-    "reservedForReview": true
-  },
-  {
-    "objectID": 436575,
-    "title": "View of Toledo",
-    "artistDisplayName": "El Greco (Domenikos Theotokopoulos)",
-    "reservedAt": "2026-09-23T15:49:17.914Z",
-    "reservedForReview": true
-  },
-  {
-    "objectID": 74813,
-    "title": "Shakyamuni triad",
-    "artistDisplayName": "Unidentified artist",
-    "reservedAt": "2026-09-24T16:10:08.068Z",
-    "reservedForReview": true
-  },
-  {
-    "objectID": 656430,
-    "title": "Portrait of Yun Dongseom (1710–1795)",
-    "artistDisplayName": "Unidentified artist",
-    "reservedAt": "2026-09-24T23:52:02.591Z",
-    "reservedForReview": true
-  },
-  {
-    "objectID": "met:458967",
-    "title": "Saint Anthony the Abbot in the Wilderness",
-    "artistDisplayName": "Sano di Pietro (Ansano di Pietro di Mencio)",
-    "usedAt": "2026-10-01T13:47:37.334Z",
-    "videoIdMeaning": "rt_y8Sqxt7w"
-  },
-  {
-    "objectID": "met:458978",
-    "title": "Coronation of the Virgin",
-    "artistDisplayName": "Giovanni di Paolo (Giovanni di Paolo di Grazia)",
-    "reservedAt": "2026-10-01T15:38:24.792Z",
-    "reservedForReview": true
-  },
-  {
-    "objectID": "met:437926",
-    "title": "Mezzetin",
-    "artistDisplayName": "Antoine Watteau",
-    "usedAt": "2026-09-30T12:00:00.000Z",
-    "videoIdMeaning": "IqcdRPkY6gk"
-  },
-  {
-    "objectID": "met:37788",
-    "title": "Devananda's Fourteen Auspicious Dreams Foretelling the Birth of Mahavira: Folio from a Kalpasutra Manuscript",
-    "artistDisplayName": "Master of the Jaunpur Kalpasutra",
-    "usedAt": "2026-10-01T18:55:56.912Z",
-    "videoIdProcess": "ckuGe39nsR0"
+    "reason": "[낮은 서사/상징 밀도, 인물 수 0] This is a pastoral landscape scene featuring haystacks and sheep grazing in a field. While there are multiple sheep (animals, not human figures), and a few distant human figures that appear very small in the background, the painting lacks the kind of discoverable hidden meaning"
   },
   {
     "objectID": "met:436839",
     "title": "The Penitent Magdalen",
     "artistDisplayName": "Georges de La Tour",
-    "usedAt": "2026-10-01T23:36:26.319Z",
-    "videoIdMeaning": "4ItzSY7e15c"
+    "usedAt": "2026-10-22T04:28:41.315Z",
+    "videoIdMeaning": "nQ7aYgSjjdc"
+  },
+  {
+    "objectID": "met:438820",
+    "title": "Young Ladies of the Village",
+    "artistDisplayName": "Gustave Courbet",
+    "reservedAt": "2026-10-24T02:17:11.504Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-10-24T02:17:42.639Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:435888",
+    "title": "Soap Bubbles",
+    "artistDisplayName": "Jean Siméon Chardin",
+    "reservedAt": "2026-10-24T02:19:08.401Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-10-24T02:30:05.806Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:436106",
+    "title": "Antoine Laurent Lavoisier (1743–1794) and Marie Anne Lavoisier (Marie Anne Pierrette Paulze, 1758–1836)",
+    "artistDisplayName": "Jacques Louis David",
+    "reservedAt": "2026-10-24T02:31:47.896Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-10-24T02:33:20.069Z",
+    "excludedByUser": true
   },
   {
     "objectID": "met:458998",
     "title": "The Assumption of the Virgin",
     "artistDisplayName": "Bernardo Daddi",
-    "reservedAt": "2026-10-01T23:53:58.183Z",
+    "usedAt": "2026-10-24T02:49:17.233Z",
+    "videoIdMeaning": "px7NOPG4-m0"
+  },
+  {
+    "objectID": "met:436658",
+    "title": "Hermann von Wedigh III (died 1560)",
+    "artistDisplayName": "Hans Holbein the Younger",
+    "usedAt": "2026-10-25T11:44:25.452Z",
+    "videoIdMeaning": "VNRh9vIYmnw"
+  },
+  {
+    "objectID": "met:458977",
+    "title": "The Annunciation to Zacharias; (verso) The Angel of the Annunciation",
+    "artistDisplayName": "Giovanni di Paolo (Giovanni di Paolo di Grazia)",
+    "usedAt": "2026-10-25T12:10:22.643Z",
+    "videoIdMeaning": "dr6z3KqXEqI"
+  },
+  {
+    "objectID": "met:438818",
+    "title": "Joseph-Antoine Moltedo (born 1775)",
+    "artistDisplayName": "Jean Auguste Dominique Ingres",
+    "reservedAt": "2026-10-27T04:10:12.540Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-10-27T04:11:22.450Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:437835",
+    "title": "The Englishman (William Tom Warrener, 1861–1934) at the Moulin Rouge",
+    "artistDisplayName": "Henri de Toulouse-Lautrec",
+    "reservedAt": "2026-10-27T04:13:08.584Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-10-27T04:13:57.298Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:435600",
+    "title": "Saint John on Patmos",
+    "artistDisplayName": "Hans Baldung (called Hans Baldung Grien)",
+    "usedAt": "2026-10-27T04:36:44.917Z",
+    "videoIdMeaning": "NZZ8zqPUuYU"
+  },
+  {
+    "objectID": "met:458994",
+    "title": "Madonna and Child",
+    "artistDisplayName": "Benvenuto di Giovanni",
+    "reservedAt": "2026-10-27T23:52:23.345Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-10-27T23:52:56.984Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:459045",
+    "title": "The Feast of Herod and the Beheading of the Baptist",
+    "artistDisplayName": "Giovanni Baronzio",
+    "usedAt": "2026-10-28T00:15:48.306Z",
+    "videoIdMeaning": "aJXbZ2Mm00k"
+  },
+  {
+    "objectID": "met:437926",
+    "title": "Mezzetin",
+    "artistDisplayName": "Antoine Watteau",
+    "reservedAt": "2026-10-28T04:16:34.037Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-10-28T04:29:53.946Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:437675",
+    "title": "Saint Andrew",
+    "artistDisplayName": "Simone Martini",
+    "usedAt": "2026-10-29T10:31:50.935Z",
+    "videoIdMeaning": "reJZPprFw0E"
+  },
+  {
+    "objectID": "met:679844",
+    "title": "Fish Market",
+    "artistDisplayName": "Joachim Beuckelaer",
+    "reservedAt": "2026-10-30T04:11:51.250Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-10-30T04:12:26.366Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:435809",
+    "title": "The Harvesters",
+    "artistDisplayName": "Pieter Bruegel the Elder",
+    "reservedAt": "2026-10-30T04:14:00.224Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-10-30T04:14:19.994Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:436440",
+    "title": "Cottage Children (The Wood Gatherers)",
+    "artistDisplayName": "Thomas Gainsborough",
+    "usedAt": "2026-10-30T04:24:47.616Z",
+    "videoIdMeaning": "JKnddopj-D8"
+  },
+  {
+    "objectID": "met:36457",
+    "title": "Grapevine in the Wind",
+    "artistDisplayName": "Unidentified artist",
+    "reservedAt": "2026-10-31T12:50:32.692Z",
+    "reservedForReview": true
+  },
+  {
+    "objectID": "met:44858",
+    "title": "Old Plum",
+    "artistDisplayName": "Kano Sansetsu",
+    "reservedAt": "2026-11-03T04:16:02.857Z",
+    "reservedForReview": true
+  },
+  {
+    "objectID": "met:435962",
+    "title": "Hagar in the Wilderness",
+    "artistDisplayName": "Camille Corot",
+    "reservedAt": "2026-11-03T04:17:21.148Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-11-03T04:18:19.049Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:72589",
+    "title": "Maharana Sangram Singh Riding a Prize Stallion",
+    "artistDisplayName": "Stipple Master",
+    "reservedAt": "2026-11-03T04:30:23.935Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-11-03T04:30:59.156Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:438112",
+    "title": "Queen Henrietta Maria",
+    "artistDisplayName": "Anthony van Dyck",
+    "usedAt": "2026-11-03T05:04:36.350Z",
+    "videoIdMeaning": "_Ppezeki_m4"
+  },
+  {
+    "objectID": "met:910555",
+    "title": "The Thirty-Six Poetic Immortals",
+    "artistDisplayName": "Studio of Kano Takanobu",
+    "reservedAt": "2026-11-04T04:44:17.036Z",
     "reservedForReview": true
   },
   {
     "objectID": "met:459084",
     "title": "Margaretha van Haexbergen (1614–1676)",
     "artistDisplayName": "Gerard ter Borch the Younger",
-    "skippedAt": "2026-10-02T00:19:06.333Z",
+    "skippedAt": "2026-11-04T04:45:48.707Z",
     "skipped": true,
-    "reason": "[낮은 서사/상징 밀도, 인물 수 1] This is a straightforward single-figure portrait of a woman in Dutch 17th-century dress standing beside a red velvet chair against a plain, dark background. While the painting shows careful attention to clothing details (black dress with gray/white trim at collar and cuffs) and"
+    "reason": "[낮은 서사/상징 밀도, 인물 수 1] This is a simple single-figure portrait of a woman in black dress with gray/white collar and cuffs, standing next to a red upholstered chair. The composition is extremely spare: plain dark background, minimal setting, and very few objects to analyze. The only additional element"
   },
   {
-    "objectID": "met:437835",
-    "title": "The Englishman (William Tom Warrener, 1861–1934) at the Moulin Rouge",
-    "artistDisplayName": "Henri de Toulouse-Lautrec",
-    "reservedAt": "2026-10-02T00:21:38.746Z",
+    "objectID": "met:437879",
+    "title": "Study of a Young Woman",
+    "artistDisplayName": "Johannes Vermeer",
+    "skippedAt": "2026-11-04T04:45:59.272Z",
+    "skipped": true,
+    "reason": "[낮은 서사/상징 밀도, 인물 수 1] This is a classic single-sitter portrait bust showing one young woman's head and shoulders against a plain dark background. While it appears to be a high-quality Dutch Golden Age portrait (likely by or in the style of Vermeer), the composition is extremely simple: just the subj"
+  },
+  {
+    "objectID": "met:459110",
+    "title": "Young Girl Bathing",
+    "artistDisplayName": "Auguste Renoir",
+    "skippedAt": "2026-11-04T04:46:30.143Z",
+    "skipped": true,
+    "reason": "[낮은 서사/상징 밀도, 인물 수 1] This is a single-figure nude study with minimal narrative or symbolic content. The painting shows one young woman seated in a naturalistic outdoor setting with an impressionistic background. While there is a small piece of draped fabric visible, the composition lacks the multip"
+  },
+  {
+    "objectID": "met:436573",
+    "title": "Cardinal Fernando Niño de Guevara (1541–1609)",
+    "artistDisplayName": "El Greco (Domenikos Theotokopoulos)",
+    "usedAt": "2026-11-04T12:35:56.674Z",
+    "videoIdMeaning": "Q8Uod6VZgZ4"
+  },
+  {
+    "objectID": "met:459037",
+    "title": "Portrait of a Man, possibly Matteo di Sebastiano di Bernardino Gozzadini",
+    "artistDisplayName": "Maestro delle Storie del Pane",
+    "usedAt": "2026-11-04T14:33:14.402Z",
+    "videoIdMeaning": "_n4W2DqWTV8"
+  },
+  {
+    "objectID": "met:459086",
+    "title": "Leisure Time in an Elegant Setting",
+    "artistDisplayName": "Pieter de Hooch",
+    "usedAt": "2026-11-06T00:16:38.238Z",
+    "videoIdMeaning": "pWWIpGpPxr4"
+  },
+  {
+    "objectID": "met:435984",
+    "title": "Sibylle",
+    "artistDisplayName": "Camille Corot",
+    "usedAt": "2026-11-06T09:33:39.824Z",
+    "videoIdMeaning": "Sy0lcpPmlEc"
+  },
+  {
+    "objectID": "met:436545",
+    "title": "Manuel Osorio Manrique de Zuñiga (1784–1792)",
+    "artistDisplayName": "Goya (Francisco de Goya y Lucientes)",
+    "usedAt": "2026-11-07T00:26:28.324Z",
+    "videoIdMeaning": "-fTSAbDs328"
+  },
+  {
+    "objectID": "met:437430",
+    "title": "By the Seashore",
+    "artistDisplayName": "Auguste Renoir",
+    "usedAt": "2026-11-07T02:13:29.962Z",
+    "videoIdMeaning": "xqsaxaHJvDg"
+  },
+  {
+    "objectID": "met:436819",
+    "title": "Mäda Primavesi (1903–2000)",
+    "artistDisplayName": "Gustav Klimt",
+    "usedAt": "2026-11-07T02:32:19.262Z",
+    "videoIdMeaning": "Tr6UusnmmX8"
+  },
+  {
+    "objectID": "met:459083",
+    "title": "Burgomaster Jan van Duren (1613–1687)",
+    "artistDisplayName": "Gerard ter Borch the Younger",
+    "skippedAt": "2026-11-08T11:09:10.244Z",
+    "skipped": true,
+    "reason": "[낮은 서사/상징 밀도, 인물 수 1] This is a straightforward single-figure portrait with minimal discoverable material. While it shows a man in 17th-century Dutch attire (black cloak with white collar) standing beside a table with a hat, the composition is extremely sparse. The background is a plain neutral wall"
+  },
+  {
+    "objectID": "met:436944",
+    "title": "The Spanish Singer",
+    "artistDisplayName": "Edouard Manet",
+    "usedAt": "2026-11-08T11:19:20.469Z",
+    "videoIdMeaning": "gHq8JNHWv-0"
+  },
+  {
+    "objectID": "met:459046",
+    "title": "Saints Bartholomew and Simon",
+    "artistDisplayName": "Master of Saint Francis",
+    "usedAt": "2026-11-08T13:06:20.453Z",
+    "videoIdMeaning": "q875TKnTgak"
+  },
+  {
+    "objectID": "met:437326",
+    "title": "Blind Orion Searching for the Rising Sun",
+    "artistDisplayName": "Nicolas Poussin",
+    "reservedAt": "2026-11-09T23:47:36.194Z",
     "reservedForReview": true
+  },
+  {
+    "objectID": "met:459028",
+    "title": "Portrait of Alvise Contarini(?); (verso) A Tethered Roebuck",
+    "artistDisplayName": "Jacometto (Jacometto Veneziano)",
+    "skippedAt": "2026-11-09T23:53:38.179Z",
+    "skipped": true,
+    "reason": "[낮은 서사/상징 밀도, 인물 수 1] This is a classic Renaissance-era profile portrait of a single male figure against a landscape background. While it shows fine craftsmanship typical of 15th-century Italian portraiture, the painting lacks the visual density needed for multiple \"hidden detail\" reveals. The compo"
+  },
+  {
+    "objectID": "met:435853",
+    "title": "The Coronation of the Virgin",
+    "artistDisplayName": "Annibale Carracci",
+    "reservedAt": "2026-11-09T23:55:16.317Z",
+    "reservedForReview": true
+  },
+  {
+    "objectID": "met:437971",
+    "title": "The Young Virgin",
+    "artistDisplayName": "Francisco de Zurbarán",
+    "usedAt": "2026-11-10T23:54:18.556Z",
+    "videoIdMeaning": "Y7JKA6x5d0w"
+  },
+  {
+    "objectID": "met:438821",
+    "title": "Ia Orana Maria (Hail Mary)",
+    "artistDisplayName": "Paul Gauguin",
+    "reservedAt": "2026-11-11T04:07:24.636Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-11-11T23:52:00.327Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:459112",
+    "title": "Two Young Girls at the Piano",
+    "artistDisplayName": "Auguste Renoir",
+    "usedAt": "2026-11-12T03:48:08.296Z",
+    "videoIdMeaning": "BJwnXQOuUTc"
+  },
+  {
+    "objectID": "met:49156",
+    "title": "The Kangxi Emperor's Southern Inspection Tour, Scroll Three: Ji'nan to Mount Tai",
+    "artistDisplayName": "Wang Hui",
+    "reservedAt": "2026-11-12T23:49:40.304Z",
+    "reservedForReview": true
+  },
+  {
+    "objectID": "Kangxi Emperor’s",
+    "title": "(objectID Kangxi Emperor’s)",
+    "artistDisplayName": "",
+    "excludedAt": "2026-11-12T23:52:01.127Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:438822",
+    "title": "The Repast of the Lion",
+    "artistDisplayName": "Henri Rousseau (le Douanier)",
+    "usedAt": "2026-11-13T02:57:21.055Z",
+    "videoIdMeaning": "h4UPvX5LUrQ"
+  },
+  {
+    "objectID": "met:437549",
+    "title": "Wheat Fields",
+    "artistDisplayName": "Jacob van Ruisdael",
+    "skippedAt": "2026-11-13T23:57:54.662Z",
+    "skipped": true,
+    "reason": "[낮은 서사/상징 밀도, 인물 수 3] This is a 17th-century Dutch landscape painting showing an expansive rural scene with wheat fields, a country road, trees, and dramatic clouds. While there are 3 small figures visible on the road, they are staffage figures (minor elements used to populate the scene) rather than"
+  },
+  {
+    "objectID": "met:436840",
+    "title": "Self-Portrait with Two Pupils, Marie Gabrielle Capet (1761–1818) and Marie Marguerite Carraux de Rosemond (1765–1788)",
+    "artistDisplayName": "Adélaïde Labille-Guiard",
+    "usedAt": "2026-11-14T00:18:29.153Z",
+    "videoIdMeaning": "4qgJv6OcTuI"
+  },
+  {
+    "objectID": "met:437900",
+    "title": "Comtesse de la Châtre (Marie Charlotte Louise Perrette Aglaé Bontemps, 1762–1848)",
+    "artistDisplayName": "Elisabeth Louise Vigée Le Brun",
+    "usedAt": "2026-11-14T00:45:04.608Z",
+    "videoIdMeaning": "lWLE0K1PJt8"
+  },
+  {
+    "objectID": "met:74906",
+    "title": "The Bodhisattva Avalokitesvara Expounding the Dharma to a Devotee: Folio from a Ashtasahasrika Prajnaparamita Sutra Manuscript",
+    "artistDisplayName": "Mahavihara Master",
+    "reservedAt": "2026-11-14T00:48:01.754Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-11-14T00:48:51.602Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:437394",
+    "title": "Aristotle with a Bust of Homer",
+    "artistDisplayName": "Rembrandt (Rembrandt van Rijn)",
+    "usedAt": "2026-11-14T01:28:43.596Z",
+    "videoIdMeaning": "cQHMHJEf_9Y"
+  },
+  {
+    "objectID": "met:436532",
+    "title": "Self-Portrait with a Straw Hat (obverse: The Potato Peeler)",
+    "artistDisplayName": "Vincent van Gogh",
+    "skippedAt": "2026-11-14T02:10:31.429Z",
+    "skipped": true,
+    "reason": "[낮은 서사/상징 밀도, 인물 수 1] This is a straightforward single-sitter portrait bust showing one man wearing a yellow straw hat against a plain textured background. While the painting has distinctive brushwork and color choices (appearing to be in Van Gogh's style), there are no multiple interacting figures,"
+  },
+  {
+    "objectID": "met:437881",
+    "title": "Young Woman with a Water Pitcher",
+    "artistDisplayName": "Johannes Vermeer",
+    "usedAt": "2026-11-14T02:40:28.999Z",
+    "videoIdMeaning": "x9ddfOAo30Y"
+  },
+  {
+    "objectID": "met:437329",
+    "title": "The Abduction of the Sabine Women",
+    "artistDisplayName": "Nicolas Poussin",
+    "usedAt": "2026-11-16T00:25:23.663Z",
+    "videoIdMeaning": "MjXs9lSPak4"
+  },
+  {
+    "objectID": "met:437532",
+    "title": "Rubens, Helena Fourment (1614–1673), and Their Son Frans (1633–1678)",
+    "artistDisplayName": "Peter Paul Rubens",
+    "usedAt": "2026-11-19T00:30:26.835Z",
+    "videoIdMeaning": "s-mB6ClZuVU"
+  },
+  {
+    "objectID": "met:626692",
+    "title": "The Jabach Family",
+    "artistDisplayName": "Charles Le Brun",
+    "usedAt": "2026-11-19T10:38:33.802Z",
+    "videoIdMeaning": "O_kVfoShYCI"
+  },
+  {
+    "objectID": "met:459090",
+    "title": "Condesa de Altamira and Her Daughter, María Agustina",
+    "artistDisplayName": "Goya (Francisco de Goya y Lucientes)",
+    "usedAt": "2026-11-19T23:56:49.892Z",
+    "videoIdMeaning": "5FhAw4flDCQ"
+  },
+  {
+    "objectID": "met:436892",
+    "title": "Madonna and Child",
+    "artistDisplayName": "Filippino Lippi",
+    "reservedAt": "2026-11-20T04:22:08.072Z",
+    "reservedForReview": true
+  },
+  {
+    "objectID": "met:459007",
+    "title": "The Nativity",
+    "artistDisplayName": "Lorenzo Monaco (Piero di Giovanni)",
+    "reservedAt": "2026-11-21T00:02:14.197Z",
+    "reservedForReview": true
+  },
+  {
+    "objectID": "The Nativity · Lorenzo Monaco",
+    "title": "(objectID The Nativity · Lorenzo Monaco)",
+    "artistDisplayName": "",
+    "excludedAt": "2026-11-21T00:33:37.277Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:459136",
+    "title": "Madonna and Child",
+    "artistDisplayName": "Simone Martini",
+    "usedAt": "2026-11-21T00:45:23.395Z",
+    "videoIdMeaning": "Hiybw1zeqiI"
+  },
+  {
+    "objectID": "met:459052",
+    "title": "A Goldsmith in his Shop",
+    "artistDisplayName": "Petrus Christus",
+    "usedAt": "2026-11-21T02:43:19.589Z",
+    "videoIdMeaning": "qgsLFuRYf2g"
+  },
+  {
+    "objectID": "met:438754",
+    "title": "Madonna and Child",
+    "artistDisplayName": "Duccio di Buoninsegna",
+    "reservedAt": "2026-11-21T03:41:44.238Z",
+    "reservedForReview": true
+  },
+  {
+    "objectID": "met:436851",
+    "title": "Elizabeth Farren (born about 1759, died 1829), Later Countess of Derby",
+    "artistDisplayName": "Sir Thomas Lawrence",
+    "usedAt": "2026-11-21T04:01:20.606Z",
+    "videoIdMeaning": "jMNiQA0r4c4"
+  },
+  {
+    "objectID": "met:39881",
+    "title": "Amitabha and Kshitigarba",
+    "artistDisplayName": "Unidentified artist",
+    "reservedAt": "2026-11-24T00:10:38.944Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-11-24T00:11:04.146Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:441769",
+    "title": "Virgil's Tomb by Moonlight, with Silius Italicus Declaiming",
+    "artistDisplayName": "Joseph Wright (Wright of Derby)",
+    "skippedAt": "2026-11-24T00:11:26.346Z",
+    "skipped": true,
+    "reason": "[낮은 서사/상징 밀도, 인물 수 1] This is a romantic landscape painting featuring ancient ruins with overgrown vegetation and dramatic sky. While atmospheric and visually interesting, it lacks sufficient discoverable material for the format. There is only 1 barely visible figure (appears to be a person sitting "
+  },
+  {
+    "objectID": "met:436792",
+    "title": "The Crucifixion with Saints and a Donor",
+    "artistDisplayName": "Joos van Cleve",
+    "reservedAt": "2026-11-24T00:13:02.097Z",
+    "reservedForReview": true
+  },
+  {
+    "objectID": "The Crucifixion with Saints and a Donor ",
+    "title": "(objectID The Crucifixion with Saints and a Donor )",
+    "artistDisplayName": "",
+    "excludedAt": "2026-11-24T00:13:34.971Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:436622",
+    "title": "Merrymakers at Shrovetide",
+    "artistDisplayName": "Frans Hals",
+    "reservedAt": "2026-11-24T00:15:20.005Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-11-24T00:16:56.073Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:437654",
+    "title": "Circus Sideshow (Parade de cirque)",
+    "artistDisplayName": "Georges Seurat",
+    "reservedAt": "2026-11-24T00:18:43.736Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-11-24T00:19:24.587Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:437447",
+    "title": "Captain George K. H. Coussmaker (1759–1801)",
+    "artistDisplayName": "Sir Joshua Reynolds",
+    "usedAt": "2026-11-24T07:06:19.323Z",
+    "videoIdMeaning": "eCMwcRZmZN4"
+  },
+  {
+    "objectID": "met:459123",
+    "title": "Madame Roulin and Her Baby",
+    "artistDisplayName": "Vincent van Gogh",
+    "usedAt": "2026-11-25T14:31:30.297Z",
+    "videoIdMeaning": "v8Q_eQj2vv4"
+  },
+  {
+    "objectID": "met:459072",
+    "title": "Margaret of Austria",
+    "artistDisplayName": "Jean Hey (called Master of Moulins)",
+    "usedAt": "2026-11-25T23:50:12.234Z",
+    "videoIdMeaning": "iKlhlJzOoO0"
+  },
+  {
+    "objectID": "met:438814",
+    "title": "The Abduction of Rebecca",
+    "artistDisplayName": "Eugène Delacroix",
+    "usedAt": "2026-11-26T01:36:05.860Z",
+    "videoIdMeaning": "0Bad7ouog60"
+  },
+  {
+    "objectID": "met:437790",
+    "title": "Allegory of the Planets and Continents",
+    "artistDisplayName": "Giovanni Battista Tiepolo",
+    "reservedAt": "2026-11-26T23:50:44.206Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-11-26T23:51:17.192Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:437490",
+    "title": "The Annunciation",
+    "artistDisplayName": "Hans Memling",
+    "reservedAt": "2026-11-26T23:52:44.298Z",
+    "reservedForReview": true
+  },
+  {
+    "objectID": "met:435896",
+    "title": "Portrait of a Carthusian",
+    "artistDisplayName": "Petrus Christus",
+    "usedAt": "2026-11-27T00:19:24.780Z",
+    "videoIdMeaning": "4OJgQ4zwMrg"
+  },
+  {
+    "objectID": "met:39668",
+    "title": "Old Trees, Level Distance",
+    "artistDisplayName": "Guo Xi",
+    "reservedAt": "2026-11-29T13:24:09.334Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-11-29T13:24:32.418Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:437283",
+    "title": "A Hunting Scene",
+    "artistDisplayName": "Piero di Cosimo (Piero di Lorenzo di Piero d'Antonio)",
+    "reservedAt": "2026-11-29T13:58:44.787Z",
+    "reservedForReview": true
+  },
+  {
+    "objectID": " A Hunting Scene",
+    "title": "(objectID  A Hunting Scene)",
+    "artistDisplayName": "",
+    "excludedAt": "2026-11-29T14:05:49.780Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:459061",
+    "title": "Christ Carrying the Cross, with the Crucifixion; The Resurrection, with the Pilgrims of Emmaus",
+    "artistDisplayName": "Gerard David",
+    "usedAt": "2026-11-29T15:27:31.249Z",
+    "videoIdMeaning": "UppHDATYXBs"
+  },
+  {
+    "objectID": "met:436323",
+    "title": "Marie Emilie Coignet de Courson (1716–1806) with a Dog",
+    "artistDisplayName": "Jean Honoré Fragonard",
+    "usedAt": "2026-11-30T14:28:49.244Z",
+    "videoIdMeaning": "QeYzJA-eHeI"
+  },
+  {
+    "objectID": "met:437053",
+    "title": "The Afternoon Meal (La Merienda)",
+    "artistDisplayName": "Luis Meléndez",
+    "usedAt": "2026-11-30T15:45:12.564Z",
+    "videoIdMeaning": "JZ7upVje_Kc"
+  },
+  {
+    "objectID": "met:436037",
+    "title": "The Judgment of Paris",
+    "artistDisplayName": "Lucas Cranach the Elder",
+    "usedAt": "2026-11-30T17:22:08.651Z",
+    "videoIdMeaning": "WT6JOSi1tLA"
+  },
+  {
+    "objectID": "met:39887",
+    "title": "Brahma with Attendants and Musicians",
+    "artistDisplayName": "Unidentified artist",
+    "reservedAt": "2026-11-30T17:26:03.338Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-11-30T17:26:44.351Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:40081",
+    "title": "Wang Xizhi watching geese",
+    "artistDisplayName": "Qian Xuan",
+    "reservedAt": "2026-11-30T17:30:03.981Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-11-30T17:30:45.813Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:436244",
+    "title": "Virgin and Child with Saint Anne",
+    "artistDisplayName": "Albrecht Dürer",
+    "usedAt": "2026-11-30T17:43:18.326Z",
+    "videoIdMeaning": "y1ZI-vEIFsI"
+  },
+  {
+    "objectID": "met:436838",
+    "title": "The Fortune-Teller",
+    "artistDisplayName": "Georges de La Tour",
+    "usedAt": "2026-12-01T01:27:39.600Z",
+    "videoIdMeaning": "a7CWX-JKhFE"
+  },
+  {
+    "objectID": "met:436504",
+    "title": "The Adoration of the Magi",
+    "artistDisplayName": "Giotto di Bondone",
+    "usedAt": "2026-12-03T03:55:19.703Z",
+    "videoIdMeaning": "eZRmGlmILYY"
+  },
+  {
+    "objectID": "met:437854",
+    "title": "Whalers",
+    "artistDisplayName": "Joseph Mallord William Turner",
+    "usedAt": "2026-12-05T01:01:37.903Z",
+    "videoIdMeaning": "RAyWCRCz_TA"
+  },
+  {
+    "objectID": "met:435802",
+    "title": "Portrait of a Young Man",
+    "artistDisplayName": "Bronzino (Agnolo di Cosimo di Mariano)",
+    "usedAt": "2026-12-05T01:18:12.073Z",
+    "videoIdMeaning": "LG4pI5NDtuo"
+  },
+  {
+    "objectID": "met:435844",
+    "title": "The Musicians",
+    "artistDisplayName": "Caravaggio (Michelangelo Merisi)",
+    "reservedAt": "2026-12-05T01:21:54.474Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-12-05T01:22:17.229Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:437153",
+    "title": "Oedipus and the Sphinx",
+    "artistDisplayName": "Gustave Moreau",
+    "usedAt": "2026-12-05T01:56:18.363Z",
+    "videoIdMeaning": "wSEPkuqKHJY"
+  },
+  {
+    "objectID": "met:435621",
+    "title": "Joan of Arc",
+    "artistDisplayName": "Jules Bastien-Lepage",
+    "reservedAt": "2026-12-05T03:43:02.702Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-12-05T03:46:39.001Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:436896",
+    "title": "Portrait of a Woman with a Man at a Casement",
+    "artistDisplayName": "Fra Filippo Lippi",
+    "usedAt": "2026-12-05T04:03:46.473Z",
+    "videoIdMeaning": "u0AHCzD1w9s"
+  },
+  {
+    "objectID": "met:435876",
+    "title": "Madame Cézanne (Hortense Fiquet, 1850–1922) in a Red Dress",
+    "artistDisplayName": "Paul Cézanne",
+    "usedAt": "2026-12-09T13:47:23.014Z",
+    "videoIdMeaning": "2uY_2aFxRxA"
+  },
+  {
+    "objectID": "met:435641",
+    "title": "Madonna and Child",
+    "artistDisplayName": "Giovanni Bellini",
+    "usedAt": "2026-12-09T14:27:31.912Z",
+    "videoIdMeaning": "AmGMFjkAD_g"
+  },
+  {
+    "objectID": "met:36131",
+    "title": "Landscapes with poems",
+    "artistDisplayName": "Gong Xian",
+    "skippedAt": "2026-12-09T14:28:01.119Z",
+    "skipped": true,
+    "reason": "[낮은 서사/상징 밀도, 인물 수 0] This is a Chinese ink landscape album leaf. It shows misty mountains, dense trees and a small pavilion, with calligraphic inscription and red seals. It has no visible human or animal figures and no narrative scene. Its symbolism is subtle, and the inscription and seals would ne"
+  },
+  {
+    "objectID": "met:437769",
+    "title": "Clothing the Naked",
+    "artistDisplayName": "Michiel Sweerts",
+    "usedAt": "2026-12-09T14:45:10.362Z",
+    "videoIdMeaning": "basZjUOqr5o"
+  },
+  {
+    "objectID": "met:437455",
+    "title": "The Holy Family with Saints Anne and Catherine of Alexandria",
+    "artistDisplayName": "Jusepe de Ribera (called Lo Spagnoletto)",
+    "usedAt": "2026-12-09T15:08:09.944Z",
+    "videoIdMeaning": "fM63WvB81cM"
+  },
+  {
+    "objectID": "met:435908",
+    "title": "The Trojan Women Setting Fire to Their Fleet",
+    "artistDisplayName": "Claude Lorrain (Claude Gellée)",
+    "usedAt": "2026-12-12T00:24:26.333Z",
+    "videoIdMeaning": "cAtcHQEvtYY"
+  },
+  {
+    "objectID": "met:437609",
+    "title": "The Holy Family with the Young Saint John the Baptist",
+    "artistDisplayName": "Andrea del Sarto (Andrea d'Agnolo)",
+    "usedAt": "2026-12-12T00:41:08.802Z",
+    "videoIdMeaning": "RrX6O-ebcrg"
+  },
+  {
+    "objectID": "met:435851",
+    "title": "The Meditation on the Passion",
+    "artistDisplayName": "Vittore Carpaccio",
+    "usedAt": "2026-12-12T02:53:39.460Z",
+    "videoIdMeaning": "z6insg7kKAY"
+  },
+  {
+    "objectID": "met:436095",
+    "title": "The Third-Class Carriage",
+    "artistDisplayName": "Honoré Daumier",
+    "usedAt": "2026-12-12T03:03:47.988Z",
+    "videoIdMeaning": "xw4klTJgGgI"
+  },
+  {
+    "objectID": "met:459093",
+    "title": "Diana and Actaeon (Diana Surprised in Her Bath)",
+    "artistDisplayName": "Camille Corot",
+    "usedAt": "2026-12-14T15:03:24.250Z",
+    "videoIdMeaning": "AMxTUelnk5E"
+  },
+  {
+    "objectID": "met:435839",
+    "title": "Piazza San Marco",
+    "artistDisplayName": "Canaletto (Giovanni Antonio Canal)",
+    "reservedAt": "2026-12-14T23:51:53.520Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-12-14T23:53:52.522Z",
+    "excludedByUser": true
+  },
+  {
+    "objectID": "met:435826",
+    "title": "The Love Song",
+    "artistDisplayName": "Sir Edward Burne-Jones",
+    "usedAt": "2026-12-15T00:29:28.941Z",
+    "videoIdMeaning": "lvcS9mvdl-I"
+  },
+  {
+    "objectID": "met:78197",
+    "title": "Mandala of the Sun God Surya",
+    "artistDisplayName": "Kitaharasa",
+    "reservedAt": "2026-12-16T16:07:37.593Z",
+    "reservedForReview": true,
+    "excludedAt": "2026-12-16T16:08:00.339Z",
+    "excludedByUser": true
   },
   {
     "objectID": "met:459131",
     "title": "The Last Supper",
     "artistDisplayName": "Ugolino da Siena (Ugolino di Nerio)",
-    "reservedAt": "2026-10-02T00:23:24.496Z",
+    "reservedAt": "2026-12-16T16:09:49.786Z",
     "reservedForReview": true
   },
   {
-    "objectID": "wiki:da-vinci-mona-lisa",
-    "title": "Mona Lisa",
-    "artistDisplayName": "Leonardo da Vinci",
-    "usedAt": "2026-10-02T02:57:14.299Z",
-    "videoIdMeaning": "PkN027yTox4",
-    "videoIdProcess": "7QqtUOkmSLs"
-  },
-  {
-    "objectID": "wiki:klimt-the-kiss",
-    "title": "The Kiss",
-    "artistDisplayName": "Gustav Klimt",
-    "usedAt": "2026-10-02T02:45:23.075Z",
-    "videoIdMeaning": "sfhffgdDziw"
-  },
-  {
-    "objectID": "wiki:munch-the-scream",
-    "title": "The Scream",
-    "artistDisplayName": "Edvard Munch",
-    "usedAt": "2026-10-02T03:13:16.181Z",
-    "videoIdMeaning": "xsezXbsUBEI"
-  },
-  {
-    "objectID": "wiki:vermeer-girl-with-a-pearl-earring",
-    "title": "Girl with a Pearl Earring",
-    "artistDisplayName": "Johannes Vermeer",
-    "skippedAt": "2026-10-02T04:16:43.525Z",
+    "objectID": "met:436535",
+    "title": "Wheat Field with Cypresses",
+    "artistDisplayName": "Vincent van Gogh",
+    "skippedAt": "2026-12-16T16:50:44.521Z",
     "skipped": true,
-    "reason": "[낮은 서사/상징 밀도, 인물 수 1] This is Vermeer's \"Girl with a Pearl Earring\" - a classic single-sitter portrait bust showing only the subject's head, shoulders, and upper torso against a plain dark background. While it's an iconic and beloved painting, it lacks the density of discoverable material needed for"
+    "reason": "[낮은 서사/상징 밀도, 인물 수 0] This is Van Gogh's Wheat Field with Cypresses (1889), a pure landscape. I can see no human or animal figures and no narrative. It has some documented themes: cypresses as symbols of death and eternity, the swirling sky tied to his Saint-Rémy asylum period, and the impasto techn"
   },
   {
-    "objectID": "wiki:botticelli-the-birth-of-venus",
-    "title": "The Birth of Venus",
-    "artistDisplayName": "Sandro Botticelli",
-    "skippedAt": "2026-10-02T10:07:03.075Z",
+    "objectID": "met:439933",
+    "title": "Lute Player",
+    "artistDisplayName": "Valentin de Boulogne",
+    "skippedAt": "2026-12-16T16:50:58.086Z",
     "skipped": true,
-    "reason": "[이미지 처리 실패] terminated",
-    "transient": true,
-    "transientFailCount": 1,
-    "usedAt": "2026-10-02T15:30:08.912Z",
-    "videoIdMeaning": "vBsLU76CfpU"
+    "reason": "[낮은 서사/상징 밀도, 인물 수 1] This is Valentin de Boulogne's \"Lute Player\" (c. 1625–26, Met Museum). It shows one figure, a young man playing a lute, against a dark, nearly empty background. The visible objects are the lute, a book of sheet music, a plumed hat, a gorget (armor collar) and satin sleeves. The"
   },
   {
-    "objectID": "wiki:botticelli-the-birth-of-venus",
-    "title": "The Birth of Venus",
-    "artistDisplayName": "Sandro Botticelli",
-    "reservedAt": "2026-10-02T15:16:33.625Z",
+    "objectID": "met:435868",
+    "title": "The Card Players",
+    "artistDisplayName": "Paul Cézanne",
+    "reservedAt": "2026-12-16T16:51:59.968Z",
     "reservedForReview": true
   },
   {

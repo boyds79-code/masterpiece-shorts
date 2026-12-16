@@ -208,6 +208,35 @@ export function buildCandidatePickerHtml({ painting, candidates, imageFile = 'or
   .card .group-badge.part2 { background: ${PART2_COLOR}; }
   .card .group-badge.none { background: #bbb; }
   .card .teaser { font-size: 13px; color: #555; margin-top: 6px; line-height: 1.5; }
+  .card .warn-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #a5691a;
+    background: #fdf3e3;
+    padding: 1px 7px;
+    border-radius: 3px;
+  }
+  .recheck-row {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .recheck-btn {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #555;
+    cursor: pointer;
+  }
+  .recheck-btn:hover:not(:disabled) { background: #f3f3f3; }
+  .recheck-btn:disabled { opacity: 0.6; cursor: default; }
+  .recheck-status { font-size: 11.5px; color: #888; }
+  .recheck-status.ok { color: #1f6f43; }
+  .recheck-status.warn { color: #a5691a; }
   .toolbar {
     position: sticky;
     bottom: 0;
@@ -462,12 +491,22 @@ export function buildCandidatePickerHtml({ painting, candidates, imageFile = 'or
         '<span class="idx" style="background:' + color + '">' + (i + 1) + '</span>' +
         '<span class="focus"></span>' +
         (c.recommended ? '<span class="badge">Claude 추천</span>' : '') +
+        '<span class="warn-badge" style="display:none;">⚠️ 위치 확인 필요</span>' +
         '<span class="group-badge none" style="display:none;"></span>' +
         '</div>' +
-        '<div class="teaser"></div>';
+        '<div class="teaser"></div>' +
+        '<div class="recheck-row">' +
+        '<button type="button" class="recheck-btn">위치 다시 확인</button>' +
+        '<span class="recheck-status"></span>' +
+        '</div>';
       body.querySelector('.focus').textContent = c.focusKo || c.focus;
       body.querySelector('.teaser').textContent = c.teaserKo || c.teaser;
       const badge = body.querySelector('.group-badge');
+      const warnBadge = body.querySelector('.warn-badge');
+      if (c.locationUnsure) {
+        warnBadge.style.display = 'inline-block';
+        if (c.locationUnsureReason) warnBadge.title = c.locationUnsureReason;
+      }
 
       div.appendChild(checkbox);
       div.appendChild(body);
@@ -480,9 +519,51 @@ export function buildCandidatePickerHtml({ painting, candidates, imageFile = 'or
         if (splitMode) cycleGroup(c.id); else toggle();
       });
 
+      const recheckBtn = body.querySelector('.recheck-btn');
+      const recheckStatus = body.querySelector('.recheck-status');
+      recheckBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        recheckLocation(c, recheckBtn, recheckStatus, warnBadge);
+      });
+
       cardList.appendChild(div);
-      cardEls[c.id] = { el: div, checkbox, badge };
+      cardEls[c.id] = { el: div, checkbox, badge, warnBadge };
     });
+  }
+
+  async function recheckLocation(c, btn, statusEl, warnBadgeEl) {
+    btn.disabled = true;
+    statusEl.textContent = '확인 중...';
+    statusEl.className = 'recheck-status';
+    try {
+      const res = await fetch('/recheck-candidate-location', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ id: c.id }),
+      });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.error || ('요청 실패 (' + res.status + ')'));
+      if (result.found) {
+        c.bbox = result.bbox;
+        c.locationUnsure = false;
+        const marker = markerEls[c.id];
+        marker.style.left = fmtPercent(c.bbox.x);
+        marker.style.top = fmtPercent(c.bbox.y);
+        marker.style.width = fmtPercent(c.bbox.w);
+        marker.style.height = fmtPercent(c.bbox.h);
+        statusEl.textContent = '✓ 위치를 보정했습니다' + (result.note ? ' (' + result.note + ')' : '') + '.';
+        statusEl.className = 'recheck-status ok';
+        warnBadgeEl.style.display = 'none';
+      } else {
+        statusEl.textContent = '이 그림에서 찾지 못했습니다' + (result.note ? ' (' + result.note + ')' : '') + ' - 선택에서 빼는 걸 추천해요.';
+        statusEl.className = 'recheck-status warn';
+      }
+    } catch (err) {
+      statusEl.textContent = '확인 실패: ' + err.message;
+      statusEl.className = 'recheck-status warn';
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   splitToggleBtn.addEventListener('click', () => {

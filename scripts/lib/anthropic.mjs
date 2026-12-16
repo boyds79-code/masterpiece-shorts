@@ -2,13 +2,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { getImageDimensions, cropStill } from './video-builder.mjs';
+import { getImageDimensions, cropStill, cropStillCover } from './video-builder.mjs';
 
 export const API_URL = 'https://api.anthropic.com/v1/messages';
 
 // TODO: 최신 모델 ID를 확인하고 필요하면 교체하세요.
 // https://docs.claude.com/en/docs/about-claude/models
-export const DEFAULT_MODEL = 'claude-sonnet-4-5-20250929';
+export const DEFAULT_MODEL = 'claude-sonnet-5-5';
 
 const MIN_SIZE = 0.12;
 
@@ -164,7 +164,8 @@ export async function evaluatePaintingSuitability({ imageBufferForVision, imageM
 
   const body = {
     model: model || DEFAULT_MODEL,
-    max_tokens: 512,
+    max_tokens: 1536,
+    output_config: { effort: 'low' },
     system: SUITABILITY_SYSTEM_PROMPT,
     messages: [
       {
@@ -186,8 +187,10 @@ export async function evaluatePaintingSuitability({ imageBufferForVision, imageM
       {
         name: 'evaluate_suitability',
         description: 'Report whether this painting has enough discoverable material (figures/narrative/symbols) for the format.',
+        strict: true,
         input_schema: {
           type: 'object',
+          additionalProperties: false,
           properties: {
             suitable: { type: 'boolean' },
             figureCount: { type: 'integer' },
@@ -197,7 +200,7 @@ export async function evaluatePaintingSuitability({ imageBufferForVision, imageM
         },
       },
     ],
-    tool_choice: { type: 'tool', name: 'evaluate_suitability' },
+    tool_choice: { type: 'auto' },
   };
 
   const data = await callClaude(body, apiKey, { label: 'Claude 적합성 판단 API' });
@@ -248,7 +251,7 @@ For each candidate:
 - "teaser": 1-3 sentences written FOR THE CREATOR who is deciding whether to include this in the video — explain what the detail is AND its actual interpretive payoff, so they can judge real interest without having to guess what you meant.
 - "focusKo": a natural Korean translation of "focus" (same short label, in Korean) — the creator screening these options reads Korean.
 - "teaserKo": a natural, fluent Korean translation of "teaser" conveying the exact same content and payoff — NOT a stiff word-for-word translation. This is shown ONLY on the screening screen; the final video narration stays in English regardless of what the creator picks.
-- "recommended": true for the details you would personally pick first if you could only choose five — your best, most surprising, most confidently-sourced ones.
+- "recommended": true for the details you would personally pick first if you could only choose five — your best, most surprising, most confidently-sourced ones, weighting genuine drama and stakes (danger, death, punishment, scandal, deception, taboo) above purely decorative or technical details when both are well-supported; this is a tiebreaker, never a license to invent drama that isn't actually there — a calm/contemplative painting with no such material should still get its best genuinely-interesting details recommended.
 
 You must respond by calling "submit_candidates" exactly once.`;
 
@@ -277,25 +280,27 @@ function normalizeRawCandidate(c, id) {
   return candidate;
 }
 
-function buildSubmitCandidatesTool({ minItems, maxItems }) {
+function buildSubmitCandidatesTool() {
   return {
     name: 'submit_candidates',
     description: 'Submit candidate hidden-meaning details for a human to screen before the final script is written.',
+    strict: true,
     input_schema: {
       type: 'object',
+      additionalProperties: false,
       properties: {
         candidates: {
           type: 'array',
-          minItems,
-          maxItems,
           items: {
             type: 'object',
+            additionalProperties: false,
             properties: {
               focus: { type: 'string' },
               focusKo: { type: 'string', description: 'Natural Korean translation of focus, for the screening screen.' },
               gridPosition: { type: 'string' },
               bbox: {
                 type: 'object',
+                additionalProperties: false,
                 properties: {
                   x: { type: 'number' },
                   y: { type: 'number' },
@@ -331,6 +336,7 @@ async function requestMoreCandidates({ metadataBlock, imageBufferForVision, imag
   const body = {
     model: model || DEFAULT_MODEL,
     max_tokens: 8192,
+    output_config: { effort: 'low' },
     system: CANDIDATE_DETAILS_SYSTEM_PROMPT,
     messages: [
       {
@@ -351,8 +357,8 @@ async function requestMoreCandidates({ metadataBlock, imageBufferForVision, imag
         ],
       },
     ],
-    tools: [buildSubmitCandidatesTool({ minItems: 3, maxItems: 8 })],
-    tool_choice: { type: 'tool', name: 'submit_candidates' },
+    tools: [buildSubmitCandidatesTool()],
+    tool_choice: { type: 'auto' },
   };
 
   let rawExtra;
@@ -388,6 +394,7 @@ export async function generateHiddenDetailCandidates({ painting, imageBufferForV
   const body = {
     model: model || DEFAULT_MODEL,
     max_tokens: 8192,
+    output_config: { effort: 'low' },
     system: CANDIDATE_DETAILS_SYSTEM_PROMPT,
     messages: [
       {
@@ -412,21 +419,23 @@ export async function generateHiddenDetailCandidates({ painting, imageBufferForV
       {
         name: 'submit_candidates',
         description: 'Submit candidate hidden-meaning details for a human to screen before the final script is written.',
+        strict: true,
         input_schema: {
           type: 'object',
+          additionalProperties: false,
           properties: {
             candidates: {
               type: 'array',
-              minItems: 6,
-              maxItems: 10,
               items: {
                 type: 'object',
+                additionalProperties: false,
                 properties: {
                   focus: { type: 'string' },
                   focusKo: { type: 'string', description: 'Natural Korean translation of focus, for the screening screen.' },
                   gridPosition: { type: 'string' },
                   bbox: {
                     type: 'object',
+                    additionalProperties: false,
                     properties: {
                       x: { type: 'number' },
                       y: { type: 'number' },
@@ -447,7 +456,7 @@ export async function generateHiddenDetailCandidates({ painting, imageBufferForV
         },
       },
     ],
-    tool_choice: { type: 'tool', name: 'submit_candidates' },
+    tool_choice: { type: 'auto' },
   };
 
   // 후보 10개 + 한국어 번역까지 쓰다 보면 응답이 길어져 중간에 잘리거나(max_tokens),
@@ -527,14 +536,15 @@ Reply "present": true only if the cropped region genuinely, unambiguously shows 
 You must respond by calling "confirm_candidate" exactly once.`;
 
 /**
- * 후보 디테일 목록에서, 실제로 그림에 없는 것(모델이 그 주제의 "전형적인" 도상학을
- * 이 그림에도 있다고 착각해서 지어낸 디테일)을 걸러냅니다. verifyAndFixBboxes()와 달리
- * 여기서는 위치를 재조정하지 않고 - 애초에 그림에 없는 걸 다른 곳으로 옮겨봤자 여전히
- * 없는 것이므로 - present:false로 판정된 후보를 통째로 제거합니다.
+ * 후보 디테일 목록에서, 그림에 실제로 보이는지 다시 한 번 확인합니다. 예전에는
+ * present:false로 판정된 후보를 통째로 제거했지만, bbox 자체가 틀려서(모델이 말한
+ * gridPosition과 실제 bbox가 어긋나는 경우가 가끔 있음) 엉뚱한 영역을 보고 "없다"고
+ * 잘못 판정해 실제로 있는 디테일까지 같이 버려지는 문제가 있었습니다. 이제는 후보를
+ * 지우지 않고 locationUnsure 플래그만 남겨서, 사람이 선택 화면에서 전부 보고 직접
+ * 고르게 하고, 의심스러운 건 "위치 다시 확인" 버튼으로 재검토할 수 있게 합니다.
  *
- * 검증 API 호출 자체가 실패하면(네트워크/레이트리밋 등) 그 후보는 그냥 통과시킵니다 -
- * 어차피 사람이 스크리닝 화면에서 한 번 더 보고 고르므로, 이 단계는 명백한 오류를
- * 미리 줄이는 안전망이지 완벽한 보증이 아닙니다.
+ * 검증 API 호출 자체가 실패하면(네트워크/레이트리밋 등) 그 후보는 플래그 없이 그냥
+ * 통과시킵니다.
  */
 async function verifyCandidateDetails({ candidates, imageBufferForVision, imageMediaType, apiKey, model }) {
   if (candidates.length === 0) return candidates;
@@ -545,8 +555,7 @@ async function verifyCandidateDetails({ candidates, imageBufferForVision, imageM
   fs.writeFileSync(tmpImagePath, imageBufferForVision);
 
   const fullImageBase64 = imageBufferForVision.toString('base64');
-  const kept = [];
-  const dropped = [];
+  const result = [];
 
   try {
     const { width: imgWidth, height: imgHeight } = await getImageDimensions(tmpImagePath);
@@ -559,7 +568,8 @@ async function verifyCandidateDetails({ candidates, imageBufferForVision, imageM
 
         const body = {
           model: model || DEFAULT_MODEL,
-          max_tokens: 512,
+          max_tokens: 1536,
+          output_config: { effort: 'low' },
           system: VERIFY_CANDIDATE_SYSTEM_PROMPT,
           messages: [
             {
@@ -580,8 +590,10 @@ async function verifyCandidateDetails({ candidates, imageBufferForVision, imageM
             {
               name: 'confirm_candidate',
               description: 'Confirm whether the candidate detail is genuinely visible, or reject it as not actually present.',
+              strict: true,
               input_schema: {
                 type: 'object',
+                additionalProperties: false,
                 properties: {
                   present: { type: 'boolean' },
                   reason: { type: 'string', description: 'One short sentence on what the crop actually shows, especially when present=false.' },
@@ -590,7 +602,7 @@ async function verifyCandidateDetails({ candidates, imageBufferForVision, imageM
               },
             },
           ],
-          tool_choice: { type: 'tool', name: 'confirm_candidate' },
+          tool_choice: { type: 'auto' },
         };
 
         const data = await callClaude(body, apiKey, { label: '후보 디테일 검증 API' });
@@ -598,13 +610,15 @@ async function verifyCandidateDetails({ candidates, imageBufferForVision, imageM
         if (!toolUse) throw new Error('검증 응답에서 confirm_candidate tool 호출을 찾지 못했습니다.');
 
         if (toolUse.input.present === false) {
-          dropped.push({ candidate, reason: toolUse.input.reason || '(사유 없음)' });
+          const reason = toolUse.input.reason || '(사유 없음)';
+          console.log(`[anthropic]   위치 확인 필요로 표시 (크롭에서 확인 안 됨): "${candidate.focus}" - ${reason}`);
+          result.push({ ...candidate, locationUnsure: true, locationUnsureReason: reason });
         } else {
-          kept.push(candidate);
+          result.push(candidate);
         }
       } catch (err) {
         console.warn(`[anthropic]   후보 검증 실패, 그대로 유지 ("${candidate.focus}"): ${err.message}`);
-        kept.push(candidate);
+        result.push(candidate);
       } finally {
         fs.rmSync(cropPath, { force: true });
       }
@@ -613,18 +627,106 @@ async function verifyCandidateDetails({ candidates, imageBufferForVision, imageM
     fs.rmSync(tmpImagePath, { force: true });
   }
 
-  for (const { candidate, reason } of dropped) {
-    console.log(`[anthropic]   후보 제외 (실제로 없는 디테일로 판정): "${candidate.focus}" - ${reason}`);
+  return result;
+}
+
+const RELOCATE_CANDIDATE_SYSTEM_PROMPT = `A candidate "hidden detail" idea was proposed for a painting, with a specific crop region selected for it. The person reviewing it suspects the crop region may be pointing at the wrong place (for example: the detail is actually on the right side of the painting but the current crop shows the left side) - not necessarily that the detail doesn't exist, but that its location may have been mis-identified.
+
+You will see the full painting, then the currently-selected crop region, along with the candidate's focus/teaser text describing what it claims to show.
+
+Look carefully at the FULL painting and find where this described detail actually is. If you can locate it, provide a corrected bbox for it (fractions 0.0-1.0 of the full image: x,y = top-left corner, w,h = width/height; constraints: 0<=x, 0<=y, x+w<=1, y+h<=1, w>=0.12, h>=0.12). If the current crop is already correct, you can return the same bbox. If, after looking carefully at the whole painting, the described detail genuinely does not exist anywhere in it, set found to false instead of guessing at a location.
+
+You must respond by calling "relocate_candidate" exactly once.`;
+
+/**
+ * 선택 화면에서 사람이 "이 후보의 위치가 이상한 것 같다"고 느껴 수동으로 "위치 다시
+ * 확인" 버튼을 눌렀을 때 호출됩니다(review-server.mjs의 POST /recheck-candidate-location).
+ * verifyCandidateDetails()의 자동 검증과 달리 사람이 직접 지목한 건이라, 다시 그림
+ * 전체를 보고 실제 위치를 찾아 bbox를 보정하거나(found:true), 정말 없다고 판단되면
+ * found:false로 알립니다 - 어느 쪽이든 후보를 통째로 지우지는 않고, 결과를 사람에게
+ * 보여주고 최종 포함 여부는 계속 사람이 정합니다.
+ */
+export async function recheckCandidateLocation({ focus, teaser, currentBbox, imageBufferForVision, imageMediaType, apiKey, model }) {
+  apiKey = apiKey?.trim();
+  if (!apiKey) {
+    throw new Error('ANTHROPIC_API_KEY가 설정되어 있지 않습니다.');
   }
 
-  // 방어적으로: 검증 결과 전부 걸러져 후보가 하나도 안 남으면(극단적인 경우), 사람이
-  // 고를 것 자체가 없어지는 게 더 나쁘므로 원래 목록을 그대로 돌려줍니다.
-  if (kept.length === 0) {
-    console.warn('[anthropic]   후보 검증 후 남은 게 없어 원래 목록을 그대로 사용합니다.');
-    return candidates;
-  }
+  const tmpImagePath = path.join(os.tmpdir(), `candidate-recheck-${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`);
+  fs.writeFileSync(tmpImagePath, imageBufferForVision);
+  const cropPath = path.join(os.tmpdir(), `candidate-recheck-crop-${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`);
 
-  return kept;
+  try {
+    const { width: imgWidth, height: imgHeight } = await getImageDimensions(tmpImagePath);
+    await cropStill({ imagePath: tmpImagePath, bbox: currentBbox, imgWidth, imgHeight, outPath: cropPath });
+    const fullImageBase64 = imageBufferForVision.toString('base64');
+    const cropBase64 = fs.readFileSync(cropPath).toString('base64');
+
+    const body = {
+      model: model || DEFAULT_MODEL,
+      max_tokens: 1536,
+      output_config: { effort: 'low' },
+      system: RELOCATE_CANDIDATE_SYSTEM_PROMPT,
+      messages: [
+        {
+          role: 'user',
+          content: [
+            { type: 'text', text: 'Full painting:' },
+            { type: 'image', source: { type: 'base64', media_type: imageMediaType, data: fullImageBase64 } },
+            {
+              type: 'text',
+              text: `Candidate detail. Focus: "${focus}". Teaser: "${teaser}". Currently-selected crop region (may be wrong):`,
+            },
+            { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: cropBase64 } },
+            { type: 'text', text: 'Where is this detail actually located in the full painting? Provide a corrected bbox, or report it is not present.' },
+          ],
+        },
+      ],
+      tools: [
+        {
+          name: 'relocate_candidate',
+          description: 'Provide the corrected location for this candidate detail, or report that it is not actually present anywhere in the painting.',
+          strict: true,
+          input_schema: {
+            type: 'object',
+            additionalProperties: false,
+            properties: {
+              found: { type: 'boolean' },
+              bbox: {
+                type: 'object',
+                additionalProperties: false,
+                properties: {
+                  x: { type: 'number' },
+                  y: { type: 'number' },
+                  w: { type: 'number' },
+                  h: { type: 'number' },
+                },
+                required: ['x', 'y', 'w', 'h'],
+              },
+              note: { type: 'string', description: 'One short sentence explaining what you found or why it could not be located.' },
+            },
+            required: ['found'],
+          },
+        },
+      ],
+      tool_choice: { type: 'auto' },
+    };
+
+    const data = await callClaude(body, apiKey, { label: '후보 위치 재확인 API' });
+    const toolUse = data.content?.find((block) => block.type === 'tool_use' && block.name === 'relocate_candidate');
+    if (!toolUse) {
+      throw new Error('재확인 응답에서 relocate_candidate tool 호출을 찾지 못했습니다.');
+    }
+
+    const result = toolUse.input;
+    if (result.found === false) {
+      return { found: false, note: result.note || null };
+    }
+    return { found: true, bbox: clampBbox(result.bbox), note: result.note || null };
+  } finally {
+    fs.rmSync(cropPath, { force: true });
+    fs.rmSync(tmpImagePath, { force: true });
+  }
 }
 
 /**
@@ -659,8 +761,13 @@ THE MOST IMPORTANT RULE — avoid flat description: never just describe what a d
 - Only state facts you're reasonably confident about from the given metadata, the payoffs you were given, or well-established uncontroversial facts about the artist/period/movement (nationality, era, style, patronage) — never a visual/compositional claim about what's actually depicted unless it's confirmed by the image itself or by the given payoffs. Flag genuine scholarly debate rather than asserting it as settled fact; never invent anecdotes.
 - Tone: curious, a little conspiratorial — like a knowledgeable friend leaning in to tell you a secret hiding in plain sight, not a dry textbook or museum placard. Short punchy sentences. Rhetorical questions sparingly.
 - Narration total length across IDENTIFY + CONTEXT + every reveal + CLOSE: roughly 170-230 words total (this becomes ~70-95 seconds of spoken narration) regardless of how many reveal details there are — do not go far outside this range.
-- Write a scroll-stopping YouTube Shorts title (under 90 characters) that promises a hidden meaning or secret, names the painting and/or artist, and creates real curiosity, without being clickbait-dishonest.
-- Write a YouTube description: 2-4 sentences about the painting and the hidden meanings the video reveals, then a line crediting the source museum and license given in the "Source:" line above (e.g. "Public domain image via <museum name>, CC0."), then a few relevant hashtags.
+- Write a scroll-stopping YouTube Shorts title (under 90 characters) shaped like: a punchy phrase naming the dramatic scene, danger, or stakes actually visible or revealed in the painting, then an em dash and a short twist/hook phrase, then a pipe and the artist's name at the very end — e.g. "She Poisoned Her Own Father — And Got Away With It | Artemisia Gentileschi". Lead with the visible drama or secret, not the painting's title; only include the painting's own title if it is genuinely well-known and adds curiosity. The drama must be real and paid off in the video — never clickbait-dishonest.
+- Write a YouTube description in exactly this structure, each part separated by a blank line, in this order:
+  1. A 3-4 sentence summary of the painting and the hidden meanings the video reveals (no heading, just the sentences).
+  2. One line with the artwork's info: "Artwork: <title> by <artist>, c. <year>."
+  3. A sources/credit line using the museum and license given in the "Source:" line above (e.g. "Source: Public domain image via <museum name>, CC0.").
+  4. One short engagement question inviting the viewer to imagine themselves in the scene or situation shown, in the spirit of "Would you have...?", ending in a question mark and tailored to the actual secret/danger/choice revealed in this specific video.
+  5. A final subscribe line, e.g. "Follow for more hidden stories hiding in plain sight."
 - Write 8-15 relevant YouTube tags (lowercase, no # symbol) mixing the artist name, painting name, art movement/period, and general art-content discovery terms.
 - The "youtube" field must be a JSON object with title/description/tags fields, not a string.
 
@@ -670,6 +777,7 @@ You must respond by calling the "submit_narration" tool exactly once.`;
     return {
       model: model || DEFAULT_MODEL,
       max_tokens: 8192,
+      output_config: { effort: 'low' },
       system: systemPrompt,
       messages: [
         {
@@ -694,15 +802,18 @@ You must respond by calling the "submit_narration" tool exactly once.`;
         {
           name: 'submit_narration',
           description: 'Submit narration, ordering, and YouTube metadata for the pre-selected hidden details.',
+          strict: true,
           input_schema: {
             type: 'object',
+            additionalProperties: false,
             properties: {
               youtube: {
                 type: 'object',
+                additionalProperties: false,
                 properties: {
                   title: { type: 'string' },
                   description: { type: 'string' },
-                  tags: { type: 'array', items: { type: 'string' }, minItems: 8, maxItems: 15 },
+                  tags: { type: 'array', items: { type: 'string' } },
                 },
                 required: ['title', 'description', 'tags'],
               },
@@ -710,11 +821,10 @@ You must respond by calling the "submit_narration" tool exactly once.`;
               contextNarration: { type: 'string' },
               reveals: {
                 type: 'array',
-                description: 'Every given detail id, exactly once each, in the chosen storytelling order, with its narration.',
-                minItems: selectedDetails.length,
-                maxItems: selectedDetails.length,
+                description: `Every given detail id, exactly once each (must contain exactly ${selectedDetails.length} items), in the chosen storytelling order, with its narration.`,
                 items: {
                   type: 'object',
+                  additionalProperties: false,
                   properties: {
                     id: { type: 'string' },
                     narration: { type: 'string' },
@@ -728,7 +838,7 @@ You must respond by calling the "submit_narration" tool exactly once.`;
           },
         },
       ],
-      tool_choice: { type: 'tool', name: 'submit_narration' },
+      tool_choice: { type: 'auto' },
     };
   }
 
@@ -837,7 +947,8 @@ async function verifyNarrationGrounding({ segments, imageBufferForVision, imageM
 
   const body = {
     model: model || DEFAULT_MODEL,
-    max_tokens: 1024,
+    max_tokens: 2048,
+    output_config: { effort: 'low' },
     system: NARRATION_GROUNDING_SYSTEM_PROMPT,
     messages: [
       {
@@ -862,13 +973,16 @@ async function verifyNarrationGrounding({ segments, imageBufferForVision, imageM
       {
         name: 'report_grounding_issues',
         description: 'Report narration segments containing visual claims not supported by the actual image.',
+        strict: true,
         input_schema: {
           type: 'object',
+          additionalProperties: false,
           properties: {
             issues: {
               type: 'array',
               items: {
                 type: 'object',
+                additionalProperties: false,
                 properties: {
                   segmentIndex: { type: 'integer', description: '1-based index matching the numbered list given.' },
                   problemClaim: { type: 'string', description: 'The specific false/unsupported claim, quoted or closely paraphrased.' },
@@ -882,7 +996,7 @@ async function verifyNarrationGrounding({ segments, imageBufferForVision, imageM
         },
       },
     ],
-    tool_choice: { type: 'tool', name: 'report_grounding_issues' },
+    tool_choice: { type: 'auto' },
   };
 
   try {
@@ -971,8 +1085,13 @@ Last segment. CLOSE (bbox = the whole painting again): Pull back out and tie the
 - For each segment, first write a "gridPosition": mentally divide the full image into a 3x3 grid (top/middle/bottom × left/center/right) and name which cell (or short span of adjacent cells, e.g. "middle-center to middle-right") contains the detail you're describing. Do this BEFORE picking numbers — it forces you to actually locate the detail instead of guessing coordinates.
 - Then provide a "bbox": the region of the image to visually zoom into while that narration plays, as fractions of the full image (0.0 to 1.0), with x,y = top-left corner of the crop box and w,h = width/height of the crop box. Constraints: 0 <= x, 0 <= y, x+w <= 1, y+h <= 1, and w >= 0.12 and h >= 0.12 (never crop absurdly tiny — it will look pixelated). The IDENTIFY, CONTEXT, and CLOSE segments should use approximately the full image (x:0, y:0, w:1, h:1, or very close to it). CRITICAL: double-check that your numeric bbox is actually consistent with the gridPosition you just named — e.g. "top-left" means x and y should both be small (roughly 0.0-0.35), not somewhere else in the image. Zooming into the wrong object is the single worst mistake you can make here, worse than an imperfect narration — a viewer immediately notices when the narration says one thing and the screen shows another.
 - Also write a short "focus" label (3-6 words, e.g. "her folded hands", "the storm clouds behind him") describing what that segment's crop shows — used internally, not shown to viewers.
-- Write a scroll-stopping YouTube Shorts title (under 90 characters) that promises a hidden meaning or secret, names the painting and/or artist, and creates real curiosity, without being clickbait-dishonest.
-- Write a YouTube description: 2-4 sentences about the painting and the hidden meanings the video reveals, then a line crediting the source museum and license given in the "Source:" line above (e.g. "Public domain image via <museum name>, CC0."), then a few relevant hashtags.
+- Write a scroll-stopping YouTube Shorts title (under 90 characters) shaped like: a punchy phrase naming the dramatic scene, danger, or stakes actually visible or revealed in the painting, then an em dash and a short twist/hook phrase, then a pipe and the artist's name at the very end — e.g. "She Poisoned Her Own Father — And Got Away With It | Artemisia Gentileschi". Lead with the visible drama or secret, not the painting's title; only include the painting's own title if it is genuinely well-known and adds curiosity. The drama must be real and paid off in the video — never clickbait-dishonest.
+- Write a YouTube description in exactly this structure, each part separated by a blank line, in this order:
+  1. A 3-4 sentence summary of the painting and the hidden meanings the video reveals (no heading, just the sentences).
+  2. One line with the artwork's info: "Artwork: <title> by <artist>, c. <year>."
+  3. A sources/credit line using the museum and license given in the "Source:" line above (e.g. "Source: Public domain image via <museum name>, CC0.").
+  4. One short engagement question inviting the viewer to imagine themselves in the scene or situation shown, in the spirit of "Would you have...?", ending in a question mark and tailored to the actual secret/danger/choice revealed in this specific video.
+  5. A final subscribe line, e.g. "Follow for more hidden stories hiding in plain sight."
 - Write 8-15 relevant YouTube tags (lowercase, no # symbol) mixing the artist name, painting name, art movement/period, and general art-content discovery terms (e.g. "art history", "hidden meaning", "famous paintings", "art explained").
 - The "youtube" field must be a JSON object with title/description/tags fields, and "segments" must be a JSON array — never a string.
 
@@ -981,6 +1100,7 @@ You must respond by calling the "submit_script" tool exactly once.`;
   const body = {
     model: model || DEFAULT_MODEL,
     max_tokens: 8192,
+    output_config: { effort: 'low' },
     system: systemPrompt,
     messages: [
       {
@@ -1005,30 +1125,33 @@ You must respond by calling the "submit_script" tool exactly once.`;
       {
         name: 'submit_script',
         description: 'Submit the finished short-form video script.',
+        strict: true,
         input_schema: {
           type: 'object',
+          additionalProperties: false,
           properties: {
             youtube: {
               type: 'object',
+              additionalProperties: false,
               properties: {
                 title: { type: 'string' },
                 description: { type: 'string' },
-                tags: { type: 'array', items: { type: 'string' }, minItems: 8, maxItems: 15 },
+                tags: { type: 'array', items: { type: 'string' } },
               },
               required: ['title', 'description', 'tags'],
             },
             segments: {
               type: 'array',
-              minItems: 7,
-              maxItems: 10,
               items: {
                 type: 'object',
+                additionalProperties: false,
                 properties: {
                   narration: { type: 'string' },
                   focus: { type: 'string' },
                   gridPosition: { type: 'string' },
                   bbox: {
                     type: 'object',
+                    additionalProperties: false,
                     properties: {
                       x: { type: 'number' },
                       y: { type: 'number' },
@@ -1046,7 +1169,7 @@ You must respond by calling the "submit_script" tool exactly once.`;
         },
       },
     ],
-    tool_choice: { type: 'tool', name: 'submit_script' },
+    tool_choice: { type: 'auto' },
   };
 
   const data = await callClaude(body, apiKey, { label: 'Claude API' });
@@ -1181,7 +1304,8 @@ async function verifyAndFixBboxes({ script, imagePath, imageMediaType, apiKey, m
 
         const body = {
           model: model || DEFAULT_MODEL,
-          max_tokens: 1024,
+          max_tokens: 2048,
+          output_config: { effort: 'low' },
           system: VERIFY_SYSTEM_PROMPT,
           messages: [
             {
@@ -1202,12 +1326,15 @@ async function verifyAndFixBboxes({ script, imagePath, imageMediaType, apiKey, m
             {
               name: 'confirm_or_fix_bbox',
               description: 'Confirm the current crop is correct, or provide a corrected bbox.',
+              strict: true,
               input_schema: {
                 type: 'object',
+                additionalProperties: false,
                 properties: {
                   matches: { type: 'boolean' },
                   bbox: {
                     type: 'object',
+                    additionalProperties: false,
                     properties: {
                       x: { type: 'number' },
                       y: { type: 'number' },
@@ -1221,7 +1348,7 @@ async function verifyAndFixBboxes({ script, imagePath, imageMediaType, apiKey, m
               },
             },
           ],
-          tool_choice: { type: 'tool', name: 'confirm_or_fix_bbox' },
+          tool_choice: { type: 'auto' },
         };
 
         const data = await callClaude(body, apiKey, { label: 'bbox 검증 API' });
@@ -1248,6 +1375,106 @@ async function verifyAndFixBboxes({ script, imagePath, imageMediaType, apiKey, m
         // 검증 자체가 실패해도(네트워크/레이트리밋 등) 원래 bbox를 그대로 쓰고 넘어갑니다 —
         // 전체 파이프라인을 죽일 이유는 아닙니다.
         console.warn(`[anthropic]   bbox 검증 실패, 원래 값 유지 ("${seg.focus}"): ${err.message}`);
+        break;
+      } finally {
+        fs.rmSync(cropPath, { force: true });
+      }
+    }
+  }
+}
+
+/**
+ * verifyAndFixBboxes()와 거의 같지만, "원본 bbox 비율 그대로" 미리보기를 보여주는 대신
+ * 실제 최종 영상 렌더링과 똑같이(가로/세로를 outputWidth:outputHeight로 꽉 채우기 위해
+ * 강제로 자르는 단계까지 포함한) 미리보기를 만들어서 확인합니다. "두 편으로 나누기"로
+ * 만든 세로용(9:16) 쇼츠 두 편을 합쳐 가로(16:9) 일반 동영상을 만들 때, 세로 기준으로는
+ * 멀쩩해 보이던 bbox가 가로로 강제 크롭하면 의도한 디테일이 화면 밖으로 잘려나가는 경우를
+ * 잡아서 보정하기 위한 용도입니다. script.json에 저장된 세로용 bbox는 그대로 두고(이
+ * 함수는 호출자가 넘긴 segments 배열만 직접 수정합니다), 가로 전용 사본에 대해서만 씁니다.
+ */
+export async function verifyAndFixBboxesForAspect({ segments, imagePath, imageMediaType, apiKey, model, outputWidth, outputHeight }) {
+  const { width: imgWidth, height: imgHeight } = await getImageDimensions(imagePath);
+  const fullImageBase64 = fs.readFileSync(imagePath).toString('base64');
+
+  for (const seg of segments) {
+    if (isNearFullImageBbox(seg.bbox)) continue;
+
+    for (let attempt = 1; attempt <= MAX_VERIFY_ATTEMPTS; attempt++) {
+      const b = seg.bbox;
+      const cropPath = path.join(os.tmpdir(), `bbox-check-landscape-${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`);
+      try {
+        await cropStillCover({ imagePath, bbox: b, imgWidth, imgHeight, outputWidth, outputHeight, outPath: cropPath });
+        const cropBase64 = fs.readFileSync(cropPath).toString('base64');
+
+        const body = {
+          model: model || DEFAULT_MODEL,
+          max_tokens: 2048,
+          output_config: { effort: 'low' },
+          system: VERIFY_SYSTEM_PROMPT,
+          messages: [
+            {
+              role: 'user',
+              content: [
+                { type: 'text', text: 'Full painting, for reference:' },
+                { type: 'image', source: { type: 'base64', media_type: imageMediaType, data: fullImageBase64 } },
+                {
+                  type: 'text',
+                  text: `Cropped preview currently selected for this segment (already force-cropped to a ${outputWidth}x${outputHeight} landscape frame, matching how it will actually appear). Focus: "${seg.focus}". Narration: "${seg.narration}". Current bbox: x=${b.x.toFixed(3)}, y=${b.y.toFixed(3)}, w=${b.w.toFixed(3)}, h=${b.h.toFixed(3)}.`,
+                },
+                { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: cropBase64 } },
+                { type: 'text', text: 'Does the cropped preview correctly show the described detail? Confirm or fix the bbox.' },
+              ],
+            },
+          ],
+          tools: [
+            {
+              name: 'confirm_or_fix_bbox',
+              description: 'Confirm the current crop is correct, or provide a corrected bbox.',
+              strict: true,
+              input_schema: {
+                type: 'object',
+                additionalProperties: false,
+                properties: {
+                  matches: { type: 'boolean' },
+                  bbox: {
+                    type: 'object',
+                    additionalProperties: false,
+                    properties: {
+                      x: { type: 'number' },
+                      y: { type: 'number' },
+                      w: { type: 'number' },
+                      h: { type: 'number' },
+                    },
+                    required: ['x', 'y', 'w', 'h'],
+                  },
+                },
+                required: ['matches', 'bbox'],
+              },
+            },
+          ],
+          tool_choice: { type: 'auto' },
+        };
+
+        const data = await callClaude(body, apiKey, { label: '가로 비율 bbox 검증 API' });
+        const toolUse = data.content?.find((block) => block.type === 'tool_use' && block.name === 'confirm_or_fix_bbox');
+        if (!toolUse) {
+          throw new Error('검증 응답에서 confirm_or_fix_bbox tool 호출을 찾지 못했습니다.');
+        }
+
+        const result = toolUse.input;
+        const fixed = clampBbox(parseIfJsonString(result.bbox));
+
+        if (result.matches !== false) {
+          seg.bbox = fixed;
+          break;
+        }
+
+        console.log(
+          `[anthropic]   가로용 bbox 보정 (시도 ${attempt}/${MAX_VERIFY_ATTEMPTS}): "${seg.focus}" ${JSON.stringify(b)} -> ${JSON.stringify(fixed)}`
+        );
+        seg.bbox = fixed;
+      } catch (err) {
+        console.warn(`[anthropic]   가로용 bbox 검증 실패, 원래 값 유지 ("${seg.focus}"): ${err.message}`);
         break;
       } finally {
         fs.rmSync(cropPath, { force: true });
